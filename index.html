@@ -58,7 +58,7 @@
                         <span>Shop Deal</span>
                         <i data-lucide="arrow-right" class="icon-tiny"></i>
                     </button>
-                    <button class="sales-close-btn" id="banner-close-btn" aria-label="Dismiss sale banner">
+                    <button type="button" class="sales-close-btn" id="banner-close-btn" aria-label="Dismiss sale banner">
                         <i data-lucide="x" class="icon-tiny"></i>
                     </button>
                 </div>
@@ -92,7 +92,7 @@
         <div id="sidebar" class="sidebar">
             <div class="sidebar-header">
                 <span class="sidebar-logo">VBARZ</span>
-                <button class="sidebar-close" id="sidebar-close" aria-label="Close menu">
+                <button type="button" class="sidebar-close" id="sidebar-close" aria-label="Close menu">
                     <i data-lucide="x"></i>
                 </button>
             </div>
@@ -119,16 +119,16 @@
                     <i data-lucide="lock" style="width:13px;height:13px;vertical-align:middle;margin-right:4px"></i>
                     Admin Access
                 </p>
-                <div id="admin-login-form">
+                <form id="admin-login-form" autocomplete="on">
                     <input class="sidebar-input" type="text" id="sb-username" value="admin" placeholder="Username"
                         autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false">
                     <input class="sidebar-input" type="password" id="sb-password" placeholder="Password"
                         autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false">
-                    <button class="sidebar-login-btn" id="sb-login-btn">
+                    <button type="submit" class="sidebar-login-btn" id="sb-login-btn">
                         <i data-lucide="log-in" style="width:15px;height:15px"></i> Sign In to Dashboard
                     </button>
                     <p class="sidebar-login-error hidden" id="sb-login-error">Invalid credentials. Try again.</p>
-                </div>
+                </form>
                 <div id="admin-logged-in" class="hidden">
                     <p class="sidebar-admin-welcome" id="sb-welcome-msg">Logged in as admin</p>
                     <a href="/admin.html" class="sidebar-login-btn" style="text-decoration:none;justify-content:center">
@@ -206,7 +206,9 @@
         <div id="cart-sidebar" class="cart-sidebar">
             <div class="cart-header">
                 <h2>Your Bag</h2>
-                <i data-lucide="x" id="close-cart" class="close-cart-icon"></i>
+                <button type="button" id="close-cart" class="close-cart-icon" aria-label="Close bag">
+                    <i data-lucide="x"></i>
+                </button>
             </div>
             <div class="cart-items" id="cart-items">
                 <!-- Cart items injected by JS -->
@@ -238,7 +240,7 @@
         <!-- CHECKOUT PAYMENT POPUP MODAL (Apple Pay & Zelle Notice) -->
         <div id="checkout-popup-overlay" class="checkout-popup-overlay hidden" style="display:none">
             <div class="checkout-popup-card">
-                <button class="checkout-popup-close" id="close-checkout-popup" onclick="document.getElementById('checkout-popup-overlay').classList.add('hidden');document.getElementById('checkout-popup-overlay').style.display='none'" aria-label="Close popup">✕</button>
+                <button type="button" class="checkout-popup-close" id="close-checkout-popup" aria-label="Close popup">✕</button>
                 <div class="checkout-popup-badge">
                     <i data-lucide="zap" class="icon-tiny"></i>
                     <span>PAYMENT NOTICE</span>
@@ -259,7 +261,7 @@
                         <span>Continue to Instagram</span>
                         <i data-lucide="arrow-right" class="icon-tiny"></i>
                     </button>
-                    <button class="btn-popup-dismiss" id="btn-popup-dismiss" onclick="document.getElementById('checkout-popup-overlay').classList.add('hidden');document.getElementById('checkout-popup-overlay').style.display='none'">Back to Bag</button>
+                    <button type="button" class="btn-popup-dismiss" id="btn-popup-dismiss">Back to Bag</button>
                 </div>
             </div>
         </div>

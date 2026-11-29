@@ -1,3 +1,4 @@
+let PRODUCTS = [];
 const DEFAULT_PRODUCTS = [
     { id: 1, name: "Blue Airheadz", type: "Flower", category: "Flower", price: 25, prices: { "1/8 oz": 25, "1/4 oz": 45, "1/2 oz": 80, "1 oz": 150 }, img: "0297D29F-CF14-49A5-A8D5-6E7583B832E9.jpeg" },
     { id: 4, name: "Zushi", type: "Flower", category: "Flower", price: 30, prices: { "1/8 oz": 30, "1/4 oz": 50, "1/2 oz": 90, "1 oz": 160 }, img: "34BC68A0-CA05-450C-96EB-D48896FEC3B7.jpeg" },
@@ -558,7 +559,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     };
 
     mobileMenuIcon.addEventListener('click', openSidebar);
-    sidebarClose.addEventListener('click', closeSidebar);
+    sidebar.addEventListener('click', (e) => {
+        if (e.target.closest('#sidebar-close')) closeSidebar();
+    });
     sidebarOverlay.addEventListener('click', closeSidebar);
 
     // Close sidebar when a nav link is clicked
@@ -588,14 +591,13 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
     };
 
-    document.getElementById('sb-password').addEventListener('keydown', e => {
-        if (e.key === 'Enter') document.getElementById('sb-login-btn').click();
-    });
-
-    document.getElementById('sb-login-btn').addEventListener('click', async () => {
+    adminLoginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
         const username = (document.getElementById('sb-username').value || 'admin').trim();
         const password = document.getElementById('sb-password').value.trim();
+        const loginBtn = document.getElementById('sb-login-btn');
         sbLoginError.classList.add('hidden');
+        if (loginBtn) loginBtn.disabled = true;
         try {
             const res = await fetch('/api/login', {
                 method: 'POST',
@@ -612,6 +614,8 @@ document.addEventListener('DOMContentLoaded', async () => {
             }
         } catch {
             sbLoginError.classList.remove('hidden');
+        } finally {
+            if (loginBtn) loginBtn.disabled = false;
         }
     });
 

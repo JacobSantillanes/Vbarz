@@ -408,10 +408,12 @@ body.has-sales-banner {
     transform: scale(1.06);
 }
 
-.sales-close-btn .icon-tiny {
+.sales-close-btn .icon-tiny,
+.sales-close-btn svg {
     width: 18px;
     height: 18px;
     stroke-width: 2.5;
+    pointer-events: none;
 }
 
 @media (max-width: 992px) {
@@ -649,9 +651,11 @@ body.has-sales-banner {
     color: #fff;
 }
 
-.sidebar-close i {
+.sidebar-close i,
+.sidebar-close svg {
     width: 16px;
     height: 16px;
+    pointer-events: none;
 }
 
 /* Nav links */
@@ -1588,6 +1592,20 @@ body.has-sales-banner {
 .close-cart-icon {
     cursor: pointer;
     transition: color 0.3s;
+    background: none;
+    border: none;
+    color: inherit;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.close-cart-icon svg,
+.sidebar-login-btn svg,
+.checkout-popup-close svg,
+button svg {
+    pointer-events: none;
 }
 
 .close-cart-icon:hover {

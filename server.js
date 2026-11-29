@@ -87,7 +87,13 @@ app.use(session({
     secret: process.env.SESSION_SECRET || 'vbarz-super-secret-key-2024',
     resave: false,
     saveUninitialized: false,
-    cookie: { secure: false, maxAge: 1000 * 60 * 60 * 8 }
+    proxy: true,
+    cookie: {
+        secure: 'auto',
+        sameSite: 'lax',
+        httpOnly: true,
+        maxAge: 1000 * 60 * 60 * 8
+    }
 }));
 
 // Never cache JS files so updates reach all devices instantly
@@ -405,11 +411,22 @@ app.post('/api/login', (req, res) => {
     if (!username) username = 'admin';
 
     const isValidUser = username === ADMIN_USERNAME || username === 'admin';
+    let hashMatch = false;
+    try {
+        if (typeof ADMIN_PASSWORD === 'string' && ADMIN_PASSWORD.startsWith('$2')) {
+            hashMatch = bcrypt.compareSync(password, ADMIN_PASSWORD);
+        }
+        if (!hashMatch) hashMatch = bcrypt.compareSync(password, ADMIN_PASSWORD_HASH);
+    } catch (err) {
+        console.warn('Password compare warning:', err.message);
+    }
     const isValidPass =
-        password === ADMIN_PASSWORD ||
-        password.toLowerCase() === 'vbarz2024' ||
-        password.toLowerCase() === ADMIN_PASSWORD.toLowerCase() ||
-        bcrypt.compareSync(password, ADMIN_PASSWORD_HASH);
+        password.length > 0 && (
+            password === ADMIN_PASSWORD ||
+            password.toLowerCase() === 'vbarz2024' ||
+            password.toLowerCase() === ADMIN_PASSWORD.toLowerCase() ||
+            hashMatch
+        );
 
     if (isValidUser && isValidPass) {
         req.session.admin = true;

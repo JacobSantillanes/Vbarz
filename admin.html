@@ -201,6 +201,12 @@
             justify-content: center;
         }
 
+        button svg,
+        .modal-close svg,
+        .checkout-popup-close svg {
+            pointer-events: none;
+        }
+
         #login-error {
             color: var(--danger);
             font-size: .85rem;
@@ -744,6 +750,7 @@
             margin-bottom: 2rem;
             position: relative;
         }
+
         .payment-card-header {
             display: flex;
             align-items: center;
@@ -754,11 +761,13 @@
             padding-bottom: 1rem;
             border-bottom: 1px solid var(--border);
         }
+
         .payment-card-title-wrap {
             display: flex;
             align-items: center;
             gap: 0.75rem;
         }
+
         .payment-badge-icon {
             width: 38px;
             height: 38px;
@@ -770,17 +779,20 @@
             justify-content: center;
             font-size: 1.25rem;
         }
+
         .payment-card-title {
             font-size: 1.15rem;
             font-weight: 700;
             color: #fff;
             letter-spacing: 0.02em;
         }
+
         .payment-card-subtitle {
             font-size: 0.8rem;
             color: var(--muted);
             margin-top: 0.15rem;
         }
+
         .payment-status-badge {
             display: inline-flex;
             align-items: center;
@@ -791,24 +803,35 @@
             letter-spacing: 0.05em;
             text-transform: uppercase;
         }
+
         .payment-status-badge.online {
             background: rgba(34, 197, 94, 0.15);
             color: #4ade80;
             border: 1.5px solid rgba(34, 197, 94, 0.4);
         }
+
         .payment-status-badge.cash {
             background: rgba(239, 68, 68, 0.18);
             color: #f87171;
             border: 1.5px solid rgba(239, 68, 68, 0.5);
         }
+
         .status-dot {
             width: 8px;
             height: 8px;
             border-radius: 50%;
             display: inline-block;
         }
-        .payment-status-badge.online .status-dot { background: #4ade80; box-shadow: 0 0 6px #4ade80; }
-        .payment-status-badge.cash .status-dot { background: #ef4444; box-shadow: 0 0 6px #ef4444; }
+
+        .payment-status-badge.online .status-dot {
+            background: #4ade80;
+            box-shadow: 0 0 6px #4ade80;
+        }
+
+        .payment-status-badge.cash .status-dot {
+            background: #ef4444;
+            box-shadow: 0 0 6px #ef4444;
+        }
 
         .payment-controls-wrap {
             display: flex;
@@ -827,10 +850,12 @@
             gap: 1.25rem;
             flex-wrap: wrap;
         }
+
         .payment-toggle-info {
             flex: 1;
             min-width: 250px;
         }
+
         .payment-toggle-heading {
             font-size: 1rem;
             font-weight: 800;
@@ -838,6 +863,7 @@
             display: block;
             margin-bottom: 0.25rem;
         }
+
         .payment-toggle-desc {
             font-size: 0.82rem;
             color: var(--muted);
@@ -854,11 +880,13 @@
             flex-shrink: 0;
             cursor: pointer;
         }
+
         .payment-switch input {
             opacity: 0;
             width: 0;
             height: 0;
         }
+
         .payment-slider {
             position: absolute;
             inset: 0;
@@ -867,6 +895,7 @@
             box-shadow: 3px 3px 0 #000;
             transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
         }
+
         .payment-slider:before {
             position: absolute;
             content: "";
@@ -879,10 +908,12 @@
             box-shadow: 1px 1px 0 #000;
             transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
         }
-        .payment-switch input:checked + .payment-slider {
+
+        .payment-switch input:checked+.payment-slider {
             background-color: #22c55e;
         }
-        .payment-switch input:checked + .payment-slider:before {
+
+        .payment-switch input:checked+.payment-slider:before {
             transform: translateX(32px);
         }
 
@@ -892,9 +923,13 @@
             grid-template-columns: 1fr 1fr;
             gap: 1rem;
         }
+
         @media (max-width: 640px) {
-            .payment-segmented-control { grid-template-columns: 1fr; }
+            .payment-segmented-control {
+                grid-template-columns: 1fr;
+            }
         }
+
         .payment-segment-btn {
             background: #000;
             border: 2px solid var(--border);
@@ -907,36 +942,43 @@
             transition: all 0.15s;
             color: #fff;
         }
+
         .payment-segment-btn:hover {
             border-color: #FFC107;
             transform: translate(-1px, -1px);
         }
+
         .payment-segment-btn.active {
             border: 2px solid #FFC107;
             background: rgba(255, 193, 7, 0.08);
             box-shadow: 4px 4px 0 #000;
         }
+
         .payment-segment-btn.active.mode-cash-btn {
             border-color: var(--red);
             background: rgba(168, 29, 42, 0.15);
             box-shadow: 4px 4px 0 var(--red);
         }
+
         .segment-icon {
             font-size: 1.5rem;
             line-height: 1;
             flex-shrink: 0;
         }
+
         .segment-text-group {
             display: flex;
             flex-direction: column;
             gap: 0.15rem;
         }
+
         .segment-title {
             font-weight: 800;
             font-size: 0.92rem;
             text-transform: uppercase;
             letter-spacing: 0.03em;
         }
+
         .segment-caption {
             font-size: 0.75rem;
             color: var(--muted);
@@ -953,12 +995,14 @@
             gap: 1rem;
             flex-wrap: wrap;
         }
+
         .payment-preview-left {
             display: flex;
             align-items: center;
             gap: 0.75rem;
             flex-wrap: wrap;
         }
+
         .payment-preview-label {
             font-size: 0.75rem;
             font-weight: 700;
@@ -966,6 +1010,7 @@
             text-transform: uppercase;
             letter-spacing: 0.06em;
         }
+
         .preview-badge-pill {
             display: inline-flex;
             align-items: center;
@@ -977,11 +1022,13 @@
             border: 1.5px solid #000;
             box-shadow: 2.5px 2.5px 0 #000;
         }
+
         .preview-badge-pill.online {
             background: #0c1033;
             color: #FFC107;
             border-color: #FFC107;
         }
+
         .preview-badge-pill.cash {
             background: var(--red);
             color: #fff;
@@ -1313,20 +1360,22 @@
         <div class="login-card">
             <div class="login-logo">VBARZ</div>
             <p class="login-sub">Admin Dashboard — Authorized Access Only</p>
-            <div class="form-group">
-                <label class="form-label">Username</label>
-                <input class="form-input" type="text" id="login-user" value="admin" placeholder="admin"
-                    autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false">
-            </div>
-            <div class="form-group">
-                <label class="form-label">Password</label>
-                <input class="form-input" type="password" id="login-pass" placeholder="Enter password"
-                    autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false">
-            </div>
-            <button class="btn btn-primary btn-full" id="login-btn">
-                <i data-lucide="log-in" style="width:16px;height:16px"></i> Sign In
-            </button>
-            <p id="login-error">Invalid username or password.</p>
+            <form id="login-form" autocomplete="on">
+                <div class="form-group">
+                    <label class="form-label">Username</label>
+                    <input class="form-input" type="text" id="login-user" value="admin" placeholder="admin"
+                        autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input class="form-input" type="password" id="login-pass" placeholder="Enter password"
+                        autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false">
+                </div>
+                <button type="submit" class="btn btn-primary btn-full" id="login-btn">
+                    <i data-lucide="log-in" style="width:16px;height:16px"></i> Sign In
+                </button>
+                <p id="login-error">Invalid username or password.</p>
+            </form>
         </div>
     </div>
 
@@ -1530,97 +1579,120 @@
                 </button>
             </div>
 
-        <!-- ── PAYMENT METHOD & CHECKOUT POPUP CONTROL ── -->
-        <div class="payment-manager-card" id="payment-manager-card">
-            <div class="payment-card-header">
-                <div class="payment-card-title-wrap">
-                    <div class="payment-badge-icon">💳</div>
-                    <div>
-                        <div class="payment-card-title">Checkout Popup Message &amp; Payment Methods</div>
-                        <div class="payment-card-subtitle">Control whether the checkout popup appears informing users that Apple Pay &amp; Zelle are accepted, or switch to Cash Only</div>
-                    </div>
-                </div>
-                <div class="payment-status-badge online" id="payment-status-badge">
-                    <span class="status-dot"></span>
-                    <span id="payment-status-badge-text">Popup Active (Apple Pay &amp; Zelle)</span>
-                </div>
-            </div>
-
-            <div class="payment-controls-wrap">
-                <!-- Master Toggle Row -->
-                <div class="payment-toggle-row">
-                    <div class="payment-toggle-info">
-                        <span class="payment-toggle-heading">Show Apple Pay &amp; Zelle Popup at Checkout</span>
-                        <span class="payment-toggle-desc" id="payment-toggle-desc">
-                            When toggled ON: checkout triggers a popup message stating Apple Pay and Zelle are accepted. When toggled OFF: popup is disabled and store indicates Cash Only.
-                        </span>
-                    </div>
-
-                    <label class="payment-switch" title="Toggle Apple Pay & Zelle Checkout Popup">
-                        <input type="checkbox" id="payment-toggle-input" checked>
-                        <span class="payment-slider"></span>
-                    </label>
-                </div>
-
-                <!-- Segmented Quick-Mode Buttons -->
-                <div class="payment-segmented-control">
-                    <button type="button" class="payment-segment-btn active" id="btn-mode-online" data-mode="online">
-                        <span class="segment-icon">💳</span>
-                        <div class="segment-text-group">
-                            <span class="segment-title">Apple Pay &amp; Zelle Popup (ON)</span>
-                            <span class="segment-caption">Shows checkout popup message: Apple Pay, Zelle &amp; Cash Accepted</span>
+            <!-- ── PAYMENT METHOD & CHECKOUT POPUP CONTROL ── -->
+            <div class="payment-manager-card" id="payment-manager-card">
+                <div class="payment-card-header">
+                    <div class="payment-card-title-wrap">
+                        <div class="payment-badge-icon">💳</div>
+                        <div>
+                            <div class="payment-card-title">Checkout Popup Message &amp; Payment Methods</div>
+                            <div class="payment-card-subtitle">Control whether the checkout popup appears informing
+                                users that Apple Pay &amp; Zelle are accepted, or switch to Cash Only</div>
                         </div>
-                    </button>
-                    <button type="button" class="payment-segment-btn" id="btn-mode-cash" data-mode="cash">
-                        <span class="segment-icon">💵</span>
-                        <div class="segment-text-group">
-                            <span class="segment-title">Cash Only / Hide Popup (OFF)</span>
-                            <span class="segment-caption">Hides the online payment popup; indicates Cash Only across the store</span>
-                        </div>
-                    </button>
+                    </div>
+                    <div class="payment-status-badge online" id="payment-status-badge">
+                        <span class="status-dot"></span>
+                        <span id="payment-status-badge-text">Popup Active (Apple Pay &amp; Zelle)</span>
+                    </div>
                 </div>
 
-                <!-- Live Customer Bag & Checkout Preview -->
-                <div class="payment-preview-box">
-                    <div class="payment-preview-left">
-                        <span class="payment-preview-label">Live Checkout Status:</span>
-                        <span class="preview-badge-pill online" id="preview-badge-pill">
-                            <i data-lucide="wallet" style="width:15px;height:15px"></i>
-                            <span id="preview-payment-text">Cash Preferred / Apple Pay / Zelle Accepted</span>
-                        </span>
+                <div class="payment-controls-wrap">
+                    <!-- Master Toggle Row -->
+                    <div class="payment-toggle-row">
+                        <div class="payment-toggle-info">
+                            <span class="payment-toggle-heading">Show Apple Pay &amp; Zelle Popup at Checkout</span>
+                            <span class="payment-toggle-desc" id="payment-toggle-desc">
+                                When toggled ON: checkout triggers a popup message stating Apple Pay and Zelle are
+                                accepted. When toggled OFF: popup is disabled and store indicates Cash Only.
+                            </span>
+                        </div>
+
+                        <label class="payment-switch" title="Toggle Apple Pay & Zelle Checkout Popup">
+                            <input type="checkbox" id="payment-toggle-input" checked>
+                            <span class="payment-slider"></span>
+                        </label>
                     </div>
-                    <div>
-                        <button type="button" class="btn btn-ghost" id="btn-test-popup" style="font-size:0.8rem;border-color:#FFC107;color:#FFC107">
-                            <i data-lucide="eye" style="width:14px;height:14px"></i> Preview Checkout Popup
+
+                    <!-- Segmented Quick-Mode Buttons -->
+                    <div class="payment-segmented-control">
+                        <button type="button" class="payment-segment-btn active" id="btn-mode-online"
+                            data-mode="online">
+                            <span class="segment-icon">💳</span>
+                            <div class="segment-text-group">
+                                <span class="segment-title">Apple Pay &amp; Zelle Popup (ON)</span>
+                                <span class="segment-caption">Shows checkout popup message: Apple Pay, Zelle &amp; Cash
+                                    Accepted</span>
+                            </div>
+                        </button>
+                        <button type="button" class="payment-segment-btn" id="btn-mode-cash" data-mode="cash">
+                            <span class="segment-icon">💵</span>
+                            <div class="segment-text-group">
+                                <span class="segment-title">Cash Only / Hide Popup (OFF)</span>
+                                <span class="segment-caption">Hides the online payment popup; indicates Cash Only across
+                                    the store</span>
+                            </div>
                         </button>
                     </div>
-                </div>
-            </div>
-        </div>
 
-        <!-- Admin Popup Preview Modal -->
-        <div id="admin-popup-preview-overlay" class="hidden" style="display:none">
-            <div class="checkout-popup-card" style="position:relative;max-width:480px;width:100%;background:#0c1033;border:3px solid #FFC107;box-shadow:10px 10px 0 #000;padding:2rem;color:#fff;text-align:center">
-                <button type="button" class="checkout-popup-close" id="close-admin-preview" onclick="closeAdminPopupPreview()" aria-label="Close preview" style="position:absolute;top:1rem;right:1rem;background:rgba(0,0,0,0.5);border:2px solid rgba(255,255,255,0.3);color:#fff;width:34px;height:34px;cursor:pointer">✕</button>
-                <div class="checkout-popup-badge" style="display:inline-block;background:#FFC107;color:#000;font-weight:900;padding:0.25rem 0.65rem;border:2px solid #000;margin-bottom:1rem;font-size:0.75rem;text-transform:uppercase">
-                    ⚡ CHECKOUT POPUP PREVIEW
+                    <!-- Live Customer Bag & Checkout Preview -->
+                    <div class="payment-preview-box">
+                        <div class="payment-preview-left">
+                            <span class="payment-preview-label">Live Checkout Status:</span>
+                            <span class="preview-badge-pill online" id="preview-badge-pill">
+                                <i data-lucide="wallet" style="width:15px;height:15px"></i>
+                                <span id="preview-payment-text">Cash Preferred / Apple Pay / Zelle Accepted</span>
+                            </span>
+                        </div>
+                        <div>
+                            <button type="button" class="btn btn-ghost" id="btn-test-popup"
+                                style="font-size:0.8rem;border-color:#FFC107;color:#FFC107">
+                                <i data-lucide="eye" style="width:14px;height:14px"></i> Preview Checkout Popup
+                            </button>
+                        </div>
+                    </div>
                 </div>
-                <h3 class="checkout-popup-title" style="font-size:1.5rem;font-weight:900;margin-bottom:1rem;text-transform:uppercase;font-style:italic">
-                    WE ACCEPT <span style="color:#FFC107">APPLE PAY</span> &amp; <span style="color:#0033CC">ZELLE</span>!
-                </h3>
-                <div class="checkout-payment-tags" style="display:flex;justify-content:center;gap:0.5rem;margin-bottom:1.25rem;flex-wrap:wrap">
-                    <span style="background:#000;color:#fff;padding:0.35rem 0.75rem;border:1.5px solid rgba(255,255,255,0.4);font-weight:900;font-size:0.82rem">🍏 Apple Pay</span>
-                    <span style="background:rgba(168,85,247,0.25);color:#d8b4fe;padding:0.35rem 0.75rem;border:1.5px solid #A855F7;font-weight:900;font-size:0.82rem">⚡ Zelle</span>
-                    <span style="background:rgba(34,197,94,0.25);color:#86efac;padding:0.35rem 0.75rem;border:1.5px solid #22c55e;font-weight:900;font-size:0.82rem">💵 Cash Preferred</span>
-                </div>
-                <p style="font-size:0.92rem;line-height:1.5;color:rgba(255,255,255,0.9);margin-bottom:1.5rem">
-                    Take a screenshot of your bag order summary and message <strong style="color:#FFC107">@Vbarzzz</strong> on Instagram to complete your purchase. We accept Apple Pay, Zelle, and Cash!
-                </p>
-                <button type="button" class="btn-popup-proceed" id="btn-close-admin-preview" onclick="closeAdminPopupPreview()" style="width:100%;padding:0.75rem;background:#FFC107;color:#000;font-weight:900;border:2px solid #000;cursor:pointer;text-transform:uppercase;font-style:italic">
-                    Close Preview
-                </button>
             </div>
-        </div>
+
+            <!-- Admin Popup Preview Modal -->
+            <div id="admin-popup-preview-overlay" class="checkout-popup-overlay hidden"
+                style="position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:400;display:flex;align-items:center;justify-content:center;padding:1.5rem">
+                <div class="checkout-popup-card"
+                    style="position:relative;max-width:480px;width:100%;background:#0c1033;border:3px solid #FFC107;box-shadow:10px 10px 0 #000;padding:2rem;color:#fff;text-align:center">
+                    <button type="button" class="checkout-popup-close" id="close-admin-preview"
+                        aria-label="Close preview"
+                        style="position:absolute;top:1rem;right:1rem;background:rgba(0,0,0,0.5);border:2px solid rgba(255,255,255,0.3);color:#fff;width:34px;height:34px;cursor:pointer">✕</button>
+                    <div class="checkout-popup-badge"
+                        style="display:inline-block;background:#FFC107;color:#000;font-weight:900;padding:0.25rem 0.65rem;border:2px solid #000;margin-bottom:1rem;font-size:0.75rem;text-transform:uppercase">
+                        ⚡ CHECKOUT POPUP PREVIEW
+                    </div>
+                    <h3 class="checkout-popup-title"
+                        style="font-size:1.5rem;font-weight:900;margin-bottom:1rem;text-transform:uppercase;font-style:italic">
+                        WE ACCEPT <span style="color:#FFC107">APPLE PAY</span> &amp; <span
+                            style="color:#0033CC">ZELLE</span>!
+                    </h3>
+                    <div class="checkout-payment-tags"
+                        style="display:flex;justify-content:center;gap:0.5rem;margin-bottom:1.25rem;flex-wrap:wrap">
+                        <span
+                            style="background:#000;color:#fff;padding:0.35rem 0.75rem;border:1.5px solid rgba(255,255,255,0.4);font-weight:900;font-size:0.82rem">🍏
+                            Apple Pay</span>
+                        <span
+                            style="background:rgba(168,85,247,0.25);color:#d8b4fe;padding:0.35rem 0.75rem;border:1.5px solid #A855F7;font-weight:900;font-size:0.82rem">⚡
+                            Zelle</span>
+                        <span
+                            style="background:rgba(34,197,94,0.25);color:#86efac;padding:0.35rem 0.75rem;border:1.5px solid #22c55e;font-weight:900;font-size:0.82rem">💵
+                            Cash Preferred</span>
+                    </div>
+                    <p style="font-size:0.92rem;line-height:1.5;color:rgba(255,255,255,0.9);margin-bottom:1.5rem">
+                        Take a screenshot of your bag order summary and message <strong
+                            style="color:#FFC107">@Vbarzzz</strong> on Instagram to complete your purchase. We accept
+                        Apple Pay, Zelle, and Cash!
+                    </p>
+                    <button type="button" class="btn-popup-proceed" id="btn-close-admin-preview"
+                        style="width:100%;padding:0.75rem;background:#FFC107;color:#000;font-weight:900;border:2px solid #000;cursor:pointer;text-transform:uppercase;font-style:italic">
+                        Close Preview
+                    </button>
+                </div>
+            </div>
 
             <!-- Table -->
             <div class="table-wrap">
@@ -1651,7 +1723,7 @@
         <div class="modal">
             <div class="modal-header">
                 <span class="modal-title" id="modal-title">Add Product</span>
-                <button class="modal-close" id="modal-close">✕</button>
+                <button type="button" class="modal-close" id="modal-close" aria-label="Close">✕</button>
             </div>
 
             <form id="product-form" enctype="multipart/form-data">
@@ -1734,8 +1806,8 @@
             <h3>Delete Product?</h3>
             <p>This will permanently remove the product from your menu. This action cannot be undone.</p>
             <div class="confirm-actions">
-                <button class="btn btn-ghost" id="confirm-cancel">Cancel</button>
-                <button class="btn btn-danger" id="confirm-delete">
+                <button type="button" class="btn btn-ghost" id="confirm-cancel">Cancel</button>
+                <button type="button" class="btn btn-danger" id="confirm-delete">
                     <i data-lucide="trash-2" style="width:15px;height:15px"></i> Delete
                 </button>
             </div>
@@ -1789,8 +1861,28 @@
         }
 
         // ── Auth ──────────────────────────────────────────────────────────────────────
-        document.getElementById('login-pass').addEventListener('keydown', e => {
-            if (e.key === 'Enter') document.getElementById('login-btn').click();
+        document.getElementById('login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('login-btn');
+            const u = (document.getElementById('login-user').value || 'admin').trim();
+            const p = (document.getElementById('login-pass').value || '').trim();
+            const err = document.getElementById('login-error');
+            err.style.display = 'none';
+            btn.disabled = true;
+            try {
+                await api('POST', '/api/login', { username: u, password: p });
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('app').style.display = 'block';
+                const s = await api('GET', '/api/auth-status').catch(() => ({}));
+                checkQuotaStatus(s);
+                checkCloudStatus();
+                loadProducts();
+            } catch (ex) {
+                err.style.display = 'block';
+                err.textContent = ex.message || 'Invalid username or password.';
+            } finally {
+                btn.disabled = false;
+            }
         });
 
         async function checkCloudStatus() {
@@ -1858,24 +1950,6 @@
             }
         }
 
-        document.getElementById('login-btn').addEventListener('click', async () => {
-            const u = (document.getElementById('login-user').value || 'admin').trim();
-            const p = (document.getElementById('login-pass').value || '').trim();
-            const err = document.getElementById('login-error');
-            err.style.display = 'none';
-            try {
-                await api('POST', '/api/login', { username: u, password: p });
-                document.getElementById('login-screen').style.display = 'none';
-                document.getElementById('app').style.display = 'block';
-                const s = await api('GET', '/api/auth-status').catch(() => ({}));
-                checkQuotaStatus(s);
-                checkCloudStatus();
-                loadProducts();
-            } catch (e) {
-                err.style.display = 'block';
-                err.textContent = e.message || 'Invalid username or password.';
-            }
-        });
 
         document.getElementById('logout-btn').addEventListener('click', async () => {
             await api('POST', '/api/logout');
@@ -1894,56 +1968,58 @@
             }
         })();
 
-// ── Products ──────────────────────────────────────────────────────────────────
-async function loadProducts() {
-    try {
-        allProducts = await api('GET', '/api/products');
-        renderStats();
-        renderTable();
-        populateSaleProductDropdown();
-        await loadSale();
-        await loadSettings();
-    } catch (e) {
-        console.error('Error loading products:', e);
-        if (e.message && e.message.includes('exceed_egress_quota')) {
-            const banner = document.getElementById('quota-warning-banner');
-            if (banner) banner.classList.remove('hidden');
-        } else {
-            toast('Failed to load products: ' + e.message, 'error');
+        // ── Products ──────────────────────────────────────────────────────────────────
+        async function loadProducts() {
+            try {
+                allProducts = await api('GET', '/api/products');
+                renderStats();
+                renderTable();
+                populateSaleProductDropdown();
+                await loadSale();
+                await loadSettings();
+            } catch (e) {
+                console.error('Error loading products:', e);
+                if (e.message && e.message.includes('exceed_egress_quota')) {
+                    const banner = document.getElementById('quota-warning-banner');
+                    if (banner) banner.classList.remove('hidden');
+                } else {
+                    toast('Failed to load products: ' + e.message, 'error');
+                }
+            }
         }
 
         function renderStats() {
-            document.getElementById('stat-total').textContent = allProducts.length;
-            document.getElementById('stat-flower').textContent = allProducts.filter(p => p.category === 'Flower').length;
-            document.getElementById('stat-vapes').textContent = allProducts.filter(p => p.category === 'Vapes').length;
-            document.getElementById('stat-extras').textContent = allProducts.filter(p => p.category === 'Extras').length;
-            document.getElementById('stat-addon').textContent = allProducts.filter(p => p.category === 'Add On').length;
-        }
+                    document.getElementById('stat-total').textContent = allProducts.length;
+                    document.getElementById('stat-flower').textContent = allProducts.filter(p => p.category === 'Flower').length;
+                    document.getElementById('stat-vapes').textContent = allProducts.filter(p => p.category === 'Vapes').length;
+                    document.getElementById('stat-extras').textContent = allProducts.filter(p => p.category === 'Extras').length;
+                    document.getElementById('stat-addon').textContent = allProducts.filter(p => p.category === 'Add On').length;
+                }
 
-        function renderTable() {
-            const tbody = document.getElementById('products-tbody');
-            const emptyState = document.getElementById('empty-state');
-            const q = searchQuery.toLowerCase();
+                function renderTable() {
+                    const tbody = document.getElementById('products-tbody');
+                    const emptyState = document.getElementById('empty-state');
+                    const q = searchQuery.toLowerCase();
 
-            const filtered = allProducts.filter(p => {
-                const catMatch = currentCat === 'All' || p.category === currentCat;
-                const searchMatch = !q || p.name.toLowerCase().includes(q) || (p.type || '').toLowerCase().includes(q);
-                return catMatch && searchMatch;
-            });
+                    const filtered = allProducts.filter(p => {
+                        const catMatch = currentCat === 'All' || p.category === currentCat;
+                        const searchMatch = !q || p.name.toLowerCase().includes(q) || (p.type || '').toLowerCase().includes(q);
+                        return catMatch && searchMatch;
+                    });
 
-            if (filtered.length === 0) {
-                tbody.innerHTML = '';
-                emptyState.classList.remove('hidden');
-                if (window.lucide) lucide.createIcons({ nodes: [emptyState] });
-                return;
-            }
-            emptyState.classList.add('hidden');
+                    if (filtered.length === 0) {
+                        tbody.innerHTML = '';
+                        emptyState.classList.remove('hidden');
+                        if (window.lucide) lucide.createIcons({ nodes: [emptyState] });
+                        return;
+                    }
+                    emptyState.classList.add('hidden');
 
-            tbody.innerHTML = filtered.map(p => {
-                const catClass = p.category === 'Flower' ? 'badge-flower' : p.category === 'Vapes' ? 'badge-vapes' : p.category === 'Add On' ? 'badge-addon' : 'badge-extras';
-                const imgSrc = getMediaSrc(p.img) || PLACEHOLDER_IMG;
-                const flavorCount = p.flavors ? Object.keys(p.flavors).length : 0;
-                return `
+                    tbody.innerHTML = filtered.map(p => {
+                        const catClass = p.category === 'Flower' ? 'badge-flower' : p.category === 'Vapes' ? 'badge-vapes' : p.category === 'Add On' ? 'badge-addon' : 'badge-extras';
+                        const imgSrc = getMediaSrc(p.img) || PLACEHOLDER_IMG;
+                        const flavorCount = p.flavors ? Object.keys(p.flavors).length : 0;
+                        return `
         <tr>
             <td>
                 <img class="product-thumb" src="${imgSrc}" alt="${escHtml(p.name)}" onerror="this.onerror=null;this.src='${PLACEHOLDER_IMG}'">
@@ -1967,567 +2043,562 @@ async function loadProducts() {
                 </div>
             </td>
         </tr>`;
-            }).join('');
-        }
+                    }).join('');
+                }
 
-        // Filter pills
-        document.getElementById('filter-pills').addEventListener('click', e => {
-            if (!e.target.classList.contains('pill')) return;
-            document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
-            e.target.classList.add('active');
-            currentCat = e.target.dataset.cat;
-            renderTable();
-        });
+                // Filter pills
+                document.getElementById('filter-pills').addEventListener('click', e => {
+                    if (!e.target.classList.contains('pill')) return;
+                    document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+                    e.target.classList.add('active');
+                    currentCat = e.target.dataset.cat;
+                    renderTable();
+                });
 
-        // Search
-        document.getElementById('search-input').addEventListener('input', e => {
-            searchQuery = e.target.value;
-            renderTable();
-        });
+                // Search
+                document.getElementById('search-input').addEventListener('input', e => {
+                    searchQuery = e.target.value;
+                    renderTable();
+                });
 
-        // ── Modal ─────────────────────────────────────────────────────────────────────
-        const modalOverlay = document.getElementById('modal-overlay');
-        const modalTitle = document.getElementById('modal-title');
+                // ── Modal ─────────────────────────────────────────────────────────────────────
+                const modalOverlay = document.getElementById('modal-overlay');
+                const modalTitle = document.getElementById('modal-title');
 
-        function openModal() {
-            modalOverlay.classList.remove('hidden');
-            if (window.lucide) lucide.createIcons({ nodes: [modalOverlay] });
-        }
-        function closeModal() { modalOverlay.classList.add('hidden'); }
+                function openModal() {
+                    modalOverlay.classList.remove('hidden');
+                    if (window.lucide) lucide.createIcons({ nodes: [modalOverlay] });
+                }
+                function closeModal() { modalOverlay.classList.add('hidden'); }
 
-        document.getElementById('add-btn').addEventListener('click', () => {
-            resetForm();
-            modalTitle.textContent = 'Add Product';
-            openModal();
-        });
-        document.getElementById('modal-close').addEventListener('click', closeModal);
-        document.getElementById('cancel-btn').addEventListener('click', closeModal);
-        modalOverlay.addEventListener('click', e => { if (e.target === modalOverlay) closeModal(); });
+                document.getElementById('add-btn').addEventListener('click', () => {
+                    resetForm();
+                    modalTitle.textContent = 'Add Product';
+                    openModal();
+                });
+                document.getElementById('modal-close').addEventListener('click', closeModal);
+                document.getElementById('cancel-btn').addEventListener('click', closeModal);
+                modalOverlay.addEventListener('click', e => { if (e.target === modalOverlay) closeModal(); });
 
-        function resetForm() {
-            document.getElementById('edit-id').value = '';
-            document.getElementById('f-name').value = '';
-            document.getElementById('f-type').value = '';
-            document.getElementById('f-category').value = 'Flower';
-            document.getElementById('f-price').value = '';
-            document.getElementById('f-price-range').value = '';
-            document.getElementById('f-image').value = '';
-            document.getElementById('f-existing-img').value = '';
-            document.getElementById('img-preview').src = '';
-            document.getElementById('img-preview').classList.add('hidden');
-            document.querySelector('.img-upload-zone p').style.display = '';
-            document.querySelector('.img-upload-zone [data-lucide]').style.display = '';
-            document.getElementById('prices-list').innerHTML = '';
-            document.getElementById('flavors-list').innerHTML = '';
-        }
+                function resetForm() {
+                    document.getElementById('edit-id').value = '';
+                    document.getElementById('f-name').value = '';
+                    document.getElementById('f-type').value = '';
+                    document.getElementById('f-category').value = 'Flower';
+                    document.getElementById('f-price').value = '';
+                    document.getElementById('f-price-range').value = '';
+                    document.getElementById('f-image').value = '';
+                    document.getElementById('f-existing-img').value = '';
+                    document.getElementById('img-preview').src = '';
+                    document.getElementById('img-preview').classList.add('hidden');
+                    document.querySelector('.img-upload-zone p').style.display = '';
+                    document.querySelector('.img-upload-zone [data-lucide]').style.display = '';
+                    document.getElementById('prices-list').innerHTML = '';
+                    document.getElementById('flavors-list').innerHTML = '';
+                }
 
-        function openEdit(id) {
-            const p = allProducts.find(x => x.id === id);
-            if (!p) return;
-            resetForm();
-            modalTitle.textContent = 'Edit Product';
-            document.getElementById('edit-id').value = p.id;
-            document.getElementById('f-name').value = p.name;
-            document.getElementById('f-type').value = p.type || '';
-            document.getElementById('f-category').value = p.category || 'Flower';
-            document.getElementById('f-price').value = p.price;
-            document.getElementById('f-price-range').value = p.priceRange || '';
-            document.getElementById('f-existing-img').value = p.img || '';
+                function openEdit(id) {
+                    const p = allProducts.find(x => x.id === id);
+                    if (!p) return;
+                    resetForm();
+                    modalTitle.textContent = 'Edit Product';
+                    document.getElementById('edit-id').value = p.id;
+                    document.getElementById('f-name').value = p.name;
+                    document.getElementById('f-type').value = p.type || '';
+                    document.getElementById('f-category').value = p.category || 'Flower';
+                    document.getElementById('f-price').value = p.price;
+                    document.getElementById('f-price-range').value = p.priceRange || '';
+                    document.getElementById('f-existing-img').value = p.img || '';
 
-            if (p.img) {
-                const preview = document.getElementById('img-preview');
-                preview.src = getMediaSrc(p.img);
-                preview.classList.remove('hidden');
-                document.querySelector('.img-upload-zone p').style.display = 'none';
-                document.querySelector('.img-upload-zone [data-lucide]').style.display = 'none';
-            }
+                    if (p.img) {
+                        const preview = document.getElementById('img-preview');
+                        preview.src = getMediaSrc(p.img);
+                        preview.classList.remove('hidden');
+                        document.querySelector('.img-upload-zone p').style.display = 'none';
+                        document.querySelector('.img-upload-zone [data-lucide]').style.display = 'none';
+                    }
 
-            // Prices
-            if (p.prices) {
-                Object.entries(p.prices).forEach(([k, v]) => addPriceRow(k, v));
-            }
-            // Flavors
-            if (p.flavors) {
-                Object.entries(p.flavors).forEach(([k, v]) => addFlavorRow(k, v));
-            }
+                    // Prices
+                    if (p.prices) {
+                        Object.entries(p.prices).forEach(([k, v]) => addPriceRow(k, v));
+                    }
+                    // Flavors
+                    if (p.flavors) {
+                        Object.entries(p.flavors).forEach(([k, v]) => addFlavorRow(k, v));
+                    }
 
-            openModal();
-        }
+                    openModal();
+                }
 
-        // ── KV Rows (prices / flavors) ────────────────────────────────────────────────
-        function addPriceRow(key = '', val = '') {
-            const list = document.getElementById('prices-list');
-            const row = document.createElement('div');
-            row.className = 'kv-row';
-            row.innerHTML = `
+                // ── KV Rows (prices / flavors) ────────────────────────────────────────────────
+                function addPriceRow(key = '', val = '') {
+                    const list = document.getElementById('prices-list');
+                    const row = document.createElement('div');
+                    row.className = 'kv-row';
+                    row.innerHTML = `
         <input class="form-input price-key" type="text" placeholder="Size (e.g. 1/8 oz)" value="${escHtml(key)}">
         <input class="form-input price-val" type="number" min="0" step="0.01" placeholder="Price" value="${val}">
         <button type="button" class="kv-remove" onclick="this.parentElement.remove()">✕</button>`;
-            list.appendChild(row);
-        }
-        function addFlavorRow(key = '', val = '') {
-            const list = document.getElementById('flavors-list');
-            const row = document.createElement('div');
-            row.className = 'kv-row';
-            row.innerHTML = `
+                    list.appendChild(row);
+                }
+                function addFlavorRow(key = '', val = '') {
+                    const list = document.getElementById('flavors-list');
+                    const row = document.createElement('div');
+                    row.className = 'kv-row';
+                    row.innerHTML = `
         <input class="form-input flavor-key" type="text" placeholder="Flavor name" value="${escHtml(key)}">
         <input class="form-input flavor-val" type="text" placeholder="Image filename (optional)" value="${escHtml(val)}">
         <button type="button" class="kv-remove" onclick="this.parentElement.remove()">✕</button>`;
-            list.appendChild(row);
-        }
-        document.getElementById('add-price-row').addEventListener('click', () => addPriceRow());
-        document.getElementById('add-flavor-row').addEventListener('click', () => addFlavorRow());
-
-        function escHtml(s) { return String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
-
-        // ── Image Preview ─────────────────────────────────────────────────────────────
-        document.getElementById('f-image').addEventListener('change', function () {
-            const file = this.files[0];
-            if (!file) return;
-            const preview = document.getElementById('img-preview');
-            if (window.URL && window.URL.createObjectURL) {
-                preview.src = window.URL.createObjectURL(file);
-                preview.classList.remove('hidden');
-                document.querySelector('.img-upload-zone p').style.display = 'none';
-                document.querySelector('.img-upload-zone [data-lucide]').style.display = 'none';
-            } else {
-                const reader = new FileReader();
-                reader.onload = e => {
-                    preview.src = e.target.result;
-                    preview.classList.remove('hidden');
-                    document.querySelector('.img-upload-zone p').style.display = 'none';
-                    document.querySelector('.img-upload-zone [data-lucide]').style.display = 'none';
-                };
-                reader.readAsDataURL(file);
-            }
-        });
-
-        // Drag and drop
-        const imgZone = document.getElementById('img-zone');
-        imgZone.addEventListener('dragover', e => { e.preventDefault(); imgZone.classList.add('drag'); });
-        imgZone.addEventListener('dragleave', () => imgZone.classList.remove('drag'));
-        imgZone.addEventListener('drop', e => {
-            e.preventDefault(); imgZone.classList.remove('drag');
-            const file = e.dataTransfer.files[0];
-            if (!file) return;
-            const dt = new DataTransfer();
-            dt.items.add(file);
-            document.getElementById('f-image').files = dt.files;
-            document.getElementById('f-image').dispatchEvent(new Event('change'));
-        });
-
-        // ── Form Submit ───────────────────────────────────────────────────────────────
-        document.getElementById('product-form').addEventListener('submit', async e => {
-            e.preventDefault();
-            const btn = document.getElementById('save-btn');
-            btn.disabled = true;
-            btn.textContent = 'Saving…';
-
-            try {
-                const id = document.getElementById('edit-id').value;
-                const fd = new FormData();
-                fd.append('name', document.getElementById('f-name').value.trim());
-                fd.append('type', document.getElementById('f-type').value.trim());
-                fd.append('category', document.getElementById('f-category').value);
-                fd.append('price', document.getElementById('f-price').value);
-                fd.append('priceRange', document.getElementById('f-price-range').value.trim());
-                fd.append('existingImg', document.getElementById('f-existing-img').value);
-
-                const imgFile = document.getElementById('f-image').files[0];
-                if (imgFile) fd.append('image', imgFile);
-
-                // Collect prices
-                const prices = {};
-                document.querySelectorAll('#prices-list .kv-row').forEach(row => {
-                    const k = row.querySelector('.price-key').value.trim();
-                    const v = parseFloat(row.querySelector('.price-val').value);
-                    if (k && !isNaN(v)) prices[k] = v;
-                });
-                fd.append('prices', JSON.stringify(prices));
-
-                // Collect flavors
-                const flavors = {};
-                document.querySelectorAll('#flavors-list .kv-row').forEach(row => {
-                    const k = row.querySelector('.flavor-key').value.trim();
-                    const v = row.querySelector('.flavor-val').value.trim();
-                    if (k) flavors[k] = v;
-                });
-                fd.append('flavors', JSON.stringify(Object.keys(flavors).length ? flavors : null));
-
-                if (id) {
-                    await fetch(`/api/products/${id}`, { method: 'PUT', body: fd, credentials: 'include' }).then(r => r.json());
-                    toast('Product updated successfully!');
-                } else {
-                    await fetch('/api/products', { method: 'POST', body: fd, credentials: 'include' }).then(r => r.json());
-                    toast('Product added to menu!');
+                    list.appendChild(row);
                 }
+                document.getElementById('add-price-row').addEventListener('click', () => addPriceRow());
+                document.getElementById('add-flavor-row').addEventListener('click', () => addFlavorRow());
 
-                closeModal();
-                await loadProducts();
-            } catch (err) {
-                toast('Error: ' + err.message, 'error');
-            } finally {
-                btn.disabled = false;
-                btn.innerHTML = '<i data-lucide="save" style="width:15px;height:15px"></i> Save Product';
-                if (window.lucide) lucide.createIcons({ nodes: [btn] });
-            }
-        });
+                function escHtml(s) { return String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 
-        // ── Delete ────────────────────────────────────────────────────────────────────
-        const confirmOverlay = document.getElementById('confirm-overlay');
-
-        function confirmDelete(id) {
-            deleteTargetId = id;
-            confirmOverlay.classList.remove('hidden');
-        }
-        document.getElementById('confirm-cancel').addEventListener('click', () => {
-            confirmOverlay.classList.add('hidden');
-            deleteTargetId = null;
-        });
-        document.getElementById('confirm-delete').addEventListener('click', async () => {
-            if (!deleteTargetId) return;
-            try {
-                await api('DELETE', `/api/products/${deleteTargetId}`);
-                toast('Product deleted.');
-                confirmOverlay.classList.add('hidden');
-                deleteTargetId = null;
-                await loadProducts();
-            } catch (err) {
-                toast('Error: ' + err.message, 'error');
-            }
-        });
-
-        // ── Top Banner Sale Management ────────────────────────────────────────────────
-        let currentSale = null;
-
-        async function loadSale() {
-            try {
-                currentSale = await api('GET', '/api/sale');
-                populateSaleProductDropdown();
-                applySaleToUI(currentSale);
-            } catch (e) {
-                console.warn('Failed to load sale:', e.message);
-            }
-        }
-
-        function populateSaleProductDropdown() {
-            const select = document.getElementById('sale-product-select');
-            if (!select) return;
-            const prevVal = select.value;
-            select.innerHTML = '<option value="">-- Choose a Product --</option>';
-
-            const sorted = [...allProducts].sort((a, b) => a.name.localeCompare(b.name));
-            sorted.forEach(p => {
-                const opt = document.createElement('option');
-                opt.value = p.id;
-                opt.textContent = `${p.name} ($${p.price}) — [${p.category}]`;
-                select.appendChild(opt);
-            });
-
-            if (prevVal) select.value = prevVal;
-        }
-
-        function applySaleToUI(sale) {
-            const statusBadge = document.getElementById('sale-status-badge');
-            const statusText = document.getElementById('sale-status-badge-text');
-            const previewHint = document.getElementById('sale-preview-status-hint');
-            const select = document.getElementById('sale-product-select');
-            const origInput = document.getElementById('sale-original-price');
-            const discInput = document.getElementById('sale-discounted-price');
-            const taglineInput = document.getElementById('sale-tagline');
-            const activeCheck = document.getElementById('sale-active-checkbox');
-
-            if (!select) return;
-
-            if (sale && sale.productId) {
-                select.value = sale.productId;
-                origInput.value = `$${sale.originalPrice}`;
-                discInput.value = sale.discountedPrice;
-                taglineInput.value = sale.tagline || 'FLASH SALE';
-                activeCheck.checked = sale.active !== false;
-
-                if (sale.active) {
-                    statusBadge.className = 'sale-status-badge active';
-                    statusText.textContent = 'Banner Active on Site';
-                    previewHint.textContent = 'Banner is live on site';
-                    previewHint.style.color = '#4ade80';
-                } else {
-                    statusBadge.className = 'sale-status-badge inactive';
-                    statusText.textContent = 'Banner Inactive';
-                    previewHint.textContent = 'Banner is paused (not visible on site)';
-                    previewHint.style.color = 'var(--muted)';
-                }
-            } else {
-                statusBadge.className = 'sale-status-badge inactive';
-                statusText.textContent = 'Banner Inactive';
-                previewHint.textContent = 'No active sale posted';
-                previewHint.style.color = 'var(--muted)';
-            }
-
-            updateSalePreview();
-            if (window.lucide) lucide.createIcons({ nodes: [statusBadge] });
-        }
-
-        function updateSalePreview() {
-            const select = document.getElementById('sale-product-select');
-            const discInput = document.getElementById('sale-discounted-price');
-            const taglineInput = document.getElementById('sale-tagline');
-            const calcPill = document.getElementById('sale-calc-pill');
-
-            const albBadge = document.getElementById('alb-badge');
-            const albThumb = document.getElementById('alb-thumb');
-            const albName = document.getElementById('alb-name');
-            const albPrice = document.getElementById('alb-price');
-            const albOld = document.getElementById('alb-old');
-            const albSave = document.getElementById('alb-save');
-
-            if (!select) return;
-
-            const productId = parseInt(select.value);
-            const product = allProducts.find(p => p.id === productId);
-            const discountedPrice = parseFloat(discInput.value);
-            const tagline = taglineInput.value.trim() || 'FLASH SALE';
-
-            albBadge.textContent = tagline;
-
-            if (albThumb) {
-                if (product && product.img) {
-                    albThumb.src = getMediaSrc(product.img);
-                    albThumb.classList.remove('hidden');
-                } else {
-                    albThumb.classList.add('hidden');
-                }
-            }
-
-            if (product) {
-                albName.textContent = product.name;
-                albOld.textContent = `$${product.price}`;
-                document.getElementById('sale-original-price').value = `$${product.price}`;
-
-                if (!isNaN(discountedPrice) && discountedPrice >= 0) {
-                    albPrice.textContent = `$${discountedPrice}`;
-                    const diff = product.price - discountedPrice;
-                    if (diff > 0) {
-                        const percent = Math.round((diff / product.price) * 100);
-                        albSave.textContent = `Save $${diff.toFixed(2)} (${percent}% OFF)`;
-                        albSave.style.display = 'inline-block';
-                        calcPill.textContent = `Customer saves $${diff.toFixed(2)} (${percent}% OFF)`;
-                        calcPill.style.color = '#4ade80';
-                    } else if (diff === 0) {
-                        albSave.style.display = 'none';
-                        calcPill.textContent = 'Regular price (no discount)';
-                        calcPill.style.color = 'var(--muted)';
+                // ── Image Preview ─────────────────────────────────────────────────────────────
+                document.getElementById('f-image').addEventListener('change', function () {
+                    const file = this.files[0];
+                    if (!file) return;
+                    const preview = document.getElementById('img-preview');
+                    if (window.URL && window.URL.createObjectURL) {
+                        preview.src = window.URL.createObjectURL(file);
+                        preview.classList.remove('hidden');
+                        document.querySelector('.img-upload-zone p').style.display = 'none';
+                        document.querySelector('.img-upload-zone [data-lucide]').style.display = 'none';
                     } else {
-                        albSave.style.display = 'none';
-                        calcPill.textContent = 'Note: Discounted price is higher than regular price';
-                        calcPill.style.color = '#f87171';
+                        const reader = new FileReader();
+                        reader.onload = e => {
+                            preview.src = e.target.result;
+                            preview.classList.remove('hidden');
+                            document.querySelector('.img-upload-zone p').style.display = 'none';
+                            document.querySelector('.img-upload-zone [data-lucide]').style.display = 'none';
+                        };
+                        reader.readAsDataURL(file);
                     }
-                } else {
-                    albPrice.textContent = `$${product.price}`;
-                    albSave.style.display = 'none';
-                    calcPill.textContent = '';
-                }
-            } else {
-                albName.textContent = 'Select a product';
-                albPrice.textContent = '$0';
-                albOld.textContent = '$0';
-                albSave.style.display = 'none';
-                calcPill.textContent = '';
-            }
-        }
-
-        document.getElementById('sale-product-select').addEventListener('change', () => {
-            const productId = parseInt(document.getElementById('sale-product-select').value);
-            const product = allProducts.find(p => p.id === productId);
-            if (product) {
-                document.getElementById('sale-original-price').value = `$${product.price}`;
-                const currentDisc = parseFloat(document.getElementById('sale-discounted-price').value);
-                if (!currentDisc || currentDisc >= product.price) {
-                    document.getElementById('sale-discounted-price').value = Math.max(1, Math.round(product.price * 0.8));
-                }
-            } else {
-                document.getElementById('sale-original-price').value = '';
-            }
-            updateSalePreview();
-        });
-
-        document.getElementById('sale-discounted-price').addEventListener('input', updateSalePreview);
-        document.getElementById('sale-tagline').addEventListener('input', updateSalePreview);
-        document.getElementById('sale-active-checkbox').addEventListener('change', () => {
-            const isChecked = document.getElementById('sale-active-checkbox').checked;
-            const previewHint = document.getElementById('sale-preview-status-hint');
-            if (isChecked) {
-                previewHint.textContent = 'Banner will be published live on site';
-                previewHint.style.color = '#4ade80';
-            } else {
-                previewHint.textContent = 'Banner will be saved as paused/inactive';
-                previewHint.style.color = 'var(--muted)';
-            }
-        });
-
-        document.getElementById('sale-form').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const btn = document.getElementById('sale-save-btn');
-            btn.disabled = true;
-            btn.textContent = 'Publishing…';
-
-            try {
-                const productId = document.getElementById('sale-product-select').value;
-                const discountedPrice = document.getElementById('sale-discounted-price').value;
-                const tagline = document.getElementById('sale-tagline').value.trim();
-                const active = document.getElementById('sale-active-checkbox').checked;
-
-                if (!productId) {
-                    toast('Please select a product to put on sale', 'error');
-                    return;
-                }
-
-                const res = await api('POST', '/api/sale', {
-                    productId: parseInt(productId),
-                    discountedPrice: parseFloat(discountedPrice),
-                    tagline,
-                    active
                 });
 
-                currentSale = res.sale;
-                applySaleToUI(currentSale);
-                toast(active ? '🔥 Sale posted & live at the top of the website!' : 'Sale saved (inactive)');
-            } catch (err) {
-                toast('Error saving sale: ' + err.message, 'error');
-            } finally {
-                btn.disabled = false;
-                btn.innerHTML = '<i data-lucide="sparkles" style="width:15px;height:15px;color:#FFC107"></i> Update Top Banner Sale';
-                if (window.lucide) lucide.createIcons({ nodes: [btn] });
-            }
-        });
+                // Drag and drop
+                const imgZone = document.getElementById('img-zone');
+                imgZone.addEventListener('dragover', e => { e.preventDefault(); imgZone.classList.add('drag'); });
+                imgZone.addEventListener('dragleave', () => imgZone.classList.remove('drag'));
+                imgZone.addEventListener('drop', e => {
+                    e.preventDefault(); imgZone.classList.remove('drag');
+                    const file = e.dataTransfer.files[0];
+                    if (!file) return;
+                    const dt = new DataTransfer();
+                    dt.items.add(file);
+                    document.getElementById('f-image').files = dt.files;
+                    document.getElementById('f-image').dispatchEvent(new Event('change'));
+                });
 
-        document.getElementById('sale-deactivate-btn').addEventListener('click', async () => {
-            try {
-                await api('DELETE', '/api/sale');
-                if (currentSale) currentSale.active = false;
-                document.getElementById('sale-active-checkbox').checked = false;
-                applySaleToUI(currentSale);
-                toast('Top sale banner deactivated.');
-            } catch (err) {
-                toast('Error: ' + err.message, 'error');
-            }
-        });
+                // ── Form Submit ───────────────────────────────────────────────────────────────
+                document.getElementById('product-form').addEventListener('submit', async e => {
+                    e.preventDefault();
+                    const btn = document.getElementById('save-btn');
+                    btn.disabled = true;
+                    btn.textContent = 'Saving…';
 
-        function selectForSale(productId) {
-            const select = document.getElementById('sale-product-select');
-            select.value = productId;
-            select.dispatchEvent(new Event('change'));
-            const managerCard = document.getElementById('sale-manager-card');
-            managerCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            document.getElementById('sale-discounted-price').focus();
-            toast('Selected product for Top Sale Banner!');
-        }
+                    try {
+                        const id = document.getElementById('edit-id').value;
+                        const fd = new FormData();
+                        fd.append('name', document.getElementById('f-name').value.trim());
+                        fd.append('type', document.getElementById('f-type').value.trim());
+                        fd.append('category', document.getElementById('f-category').value);
+                        fd.append('price', document.getElementById('f-price').value);
+                        fd.append('priceRange', document.getElementById('f-price-range').value.trim());
+                        fd.append('existingImg', document.getElementById('f-existing-img').value);
 
-        // ── Init Icons ────────────────────────────────────────────────────────────────
-        if (window.lucide) lucide.createIcons();
-    </script>
-</body>
+                        const imgFile = document.getElementById('f-image').files[0];
+                        if (imgFile) fd.append('image', imgFile);
 
-// ── Payment Mode & Checkout Popup Management ──────────────────────────────────
-let currentPaymentSettings = {
-    onlinePayments: true,
-    showPaymentPopup: true,
-    paymentMode: 'Cash Preferred / Apple Pay / Zelle Accepted',
-    popupTitle: 'WE ACCEPT APPLE PAY & ZELLE!',
-    popupMessage: 'Take a screenshot of your bag order summary and message @Vbarzzz on Instagram to complete your purchase. We accept Apple Pay, Zelle, and Cash!'
-};
+                        // Collect prices
+                        const prices = {};
+                        document.querySelectorAll('#prices-list .kv-row').forEach(row => {
+                            const k = row.querySelector('.price-key').value.trim();
+                            const v = parseFloat(row.querySelector('.price-val').value);
+                            if (k && !isNaN(v)) prices[k] = v;
+                        });
+                        fd.append('prices', JSON.stringify(prices));
+
+                        // Collect flavors
+                        const flavors = {};
+                        document.querySelectorAll('#flavors-list .kv-row').forEach(row => {
+                            const k = row.querySelector('.flavor-key').value.trim();
+                            const v = row.querySelector('.flavor-val').value.trim();
+                            if (k) flavors[k] = v;
+                        });
+                        fd.append('flavors', JSON.stringify(Object.keys(flavors).length ? flavors : null));
+
+                        if (id) {
+                            await fetch(`/api/products/${id}`, { method: 'PUT', body: fd, credentials: 'include' }).then(r => r.json());
+                            toast('Product updated successfully!');
+                        } else {
+                            await fetch('/api/products', { method: 'POST', body: fd, credentials: 'include' }).then(r => r.json());
+                            toast('Product added to menu!');
+                        }
+
+                        closeModal();
+                        await loadProducts();
+                    } catch (err) {
+                        toast('Error: ' + err.message, 'error');
+                    } finally {
+                        btn.disabled = false;
+                        btn.innerHTML = '<i data-lucide="save" style="width:15px;height:15px"></i> Save Product';
+                        if (window.lucide) lucide.createIcons({ nodes: [btn] });
+                    }
+                });
+
+                // ── Delete ────────────────────────────────────────────────────────────────────
+                const confirmOverlay = document.getElementById('confirm-overlay');
+
+                function confirmDelete(id) {
+                    deleteTargetId = id;
+                    confirmOverlay.classList.remove('hidden');
+                }
+                document.getElementById('confirm-cancel').addEventListener('click', () => {
+                    confirmOverlay.classList.add('hidden');
+                    deleteTargetId = null;
+                });
+                document.getElementById('confirm-delete').addEventListener('click', async () => {
+                    if (!deleteTargetId) return;
+                    try {
+                        await api('DELETE', `/api/products/${deleteTargetId}`);
+                        toast('Product deleted.');
+                        confirmOverlay.classList.add('hidden');
+                        deleteTargetId = null;
+                        await loadProducts();
+                    } catch (err) {
+                        toast('Error: ' + err.message, 'error');
+                    }
+                });
+
+                // ── Top Banner Sale Management ────────────────────────────────────────────────
+                let currentSale = null;
+
+                async function loadSale() {
+                    try {
+                        currentSale = await api('GET', '/api/sale');
+                        populateSaleProductDropdown();
+                        applySaleToUI(currentSale);
+                    } catch (e) {
+                        console.warn('Failed to load sale:', e.message);
+                    }
+                }
+
+                function populateSaleProductDropdown() {
+                    const select = document.getElementById('sale-product-select');
+                    if (!select) return;
+                    const prevVal = select.value;
+                    select.innerHTML = '<option value="">-- Choose a Product --</option>';
+
+                    const sorted = [...allProducts].sort((a, b) => a.name.localeCompare(b.name));
+                    sorted.forEach(p => {
+                        const opt = document.createElement('option');
+                        opt.value = p.id;
+                        opt.textContent = `${p.name} ($${p.price}) — [${p.category}]`;
+                        select.appendChild(opt);
+                    });
+
+                    if (prevVal) select.value = prevVal;
+                }
+
+                function applySaleToUI(sale) {
+                    const statusBadge = document.getElementById('sale-status-badge');
+                    const statusText = document.getElementById('sale-status-badge-text');
+                    const previewHint = document.getElementById('sale-preview-status-hint');
+                    const select = document.getElementById('sale-product-select');
+                    const origInput = document.getElementById('sale-original-price');
+                    const discInput = document.getElementById('sale-discounted-price');
+                    const taglineInput = document.getElementById('sale-tagline');
+                    const activeCheck = document.getElementById('sale-active-checkbox');
+
+                    if (!select) return;
+
+                    if (sale && sale.productId) {
+                        select.value = sale.productId;
+                        origInput.value = `$${sale.originalPrice}`;
+                        discInput.value = sale.discountedPrice;
+                        taglineInput.value = sale.tagline || 'FLASH SALE';
+                        activeCheck.checked = sale.active !== false;
+
+                        if (sale.active) {
+                            statusBadge.className = 'sale-status-badge active';
+                            statusText.textContent = 'Banner Active on Site';
+                            previewHint.textContent = 'Banner is live on site';
+                            previewHint.style.color = '#4ade80';
+                        } else {
+                            statusBadge.className = 'sale-status-badge inactive';
+                            statusText.textContent = 'Banner Inactive';
+                            previewHint.textContent = 'Banner is paused (not visible on site)';
+                            previewHint.style.color = 'var(--muted)';
+                        }
+                    } else {
+                        statusBadge.className = 'sale-status-badge inactive';
+                        statusText.textContent = 'Banner Inactive';
+                        previewHint.textContent = 'No active sale posted';
+                        previewHint.style.color = 'var(--muted)';
+                    }
+
+                    updateSalePreview();
+                    if (window.lucide) lucide.createIcons({ nodes: [statusBadge] });
+                }
+
+                function updateSalePreview() {
+                    const select = document.getElementById('sale-product-select');
+                    const discInput = document.getElementById('sale-discounted-price');
+                    const taglineInput = document.getElementById('sale-tagline');
+                    const calcPill = document.getElementById('sale-calc-pill');
+
+                    const albBadge = document.getElementById('alb-badge');
+                    const albThumb = document.getElementById('alb-thumb');
+                    const albName = document.getElementById('alb-name');
+                    const albPrice = document.getElementById('alb-price');
+                    const albOld = document.getElementById('alb-old');
+                    const albSave = document.getElementById('alb-save');
+
+                    if (!select) return;
+
+                    const productId = parseInt(select.value);
+                    const product = allProducts.find(p => p.id === productId);
+                    const discountedPrice = parseFloat(discInput.value);
+                    const tagline = taglineInput.value.trim() || 'FLASH SALE';
+
+                    albBadge.textContent = tagline;
+
+                    if (albThumb) {
+                        if (product && product.img) {
+                            albThumb.src = getMediaSrc(product.img);
+                            albThumb.classList.remove('hidden');
+                        } else {
+                            albThumb.classList.add('hidden');
+                        }
+                    }
+
+                    if (product) {
+                        albName.textContent = product.name;
+                        albOld.textContent = `$${product.price}`;
+                        document.getElementById('sale-original-price').value = `$${product.price}`;
+
+                        if (!isNaN(discountedPrice) && discountedPrice >= 0) {
+                            albPrice.textContent = `$${discountedPrice}`;
+                            const diff = product.price - discountedPrice;
+                            if (diff > 0) {
+                                const percent = Math.round((diff / product.price) * 100);
+                                albSave.textContent = `Save $${diff.toFixed(2)} (${percent}% OFF)`;
+                                albSave.style.display = 'inline-block';
+                                calcPill.textContent = `Customer saves $${diff.toFixed(2)} (${percent}% OFF)`;
+                                calcPill.style.color = '#4ade80';
+                            } else if (diff === 0) {
+                                albSave.style.display = 'none';
+                                calcPill.textContent = 'Regular price (no discount)';
+                                calcPill.style.color = 'var(--muted)';
+                            } else {
+                                albSave.style.display = 'none';
+                                calcPill.textContent = 'Note: Discounted price is higher than regular price';
+                                calcPill.style.color = '#f87171';
+                            }
+                        } else {
+                            albPrice.textContent = `$${product.price}`;
+                            albSave.style.display = 'none';
+                            calcPill.textContent = '';
+                        }
+                    } else {
+                        albName.textContent = 'Select a product';
+                        albPrice.textContent = '$0';
+                        albOld.textContent = '$0';
+                        albSave.style.display = 'none';
+                        calcPill.textContent = '';
+                    }
+                }
+
+                document.getElementById('sale-product-select').addEventListener('change', () => {
+                    const productId = parseInt(document.getElementById('sale-product-select').value);
+                    const product = allProducts.find(p => p.id === productId);
+                    if (product) {
+                        document.getElementById('sale-original-price').value = `$${product.price}`;
+                        const currentDisc = parseFloat(document.getElementById('sale-discounted-price').value);
+                        if (!currentDisc || currentDisc >= product.price) {
+                            document.getElementById('sale-discounted-price').value = Math.max(1, Math.round(product.price * 0.8));
+                        }
+                    } else {
+                        document.getElementById('sale-original-price').value = '';
+                    }
+                    updateSalePreview();
+                });
+
+                document.getElementById('sale-discounted-price').addEventListener('input', updateSalePreview);
+                document.getElementById('sale-tagline').addEventListener('input', updateSalePreview);
+                document.getElementById('sale-active-checkbox').addEventListener('change', () => {
+                    const isChecked = document.getElementById('sale-active-checkbox').checked;
+                    const previewHint = document.getElementById('sale-preview-status-hint');
+                    if (isChecked) {
+                        previewHint.textContent = 'Banner will be published live on site';
+                        previewHint.style.color = '#4ade80';
+                    } else {
+                        previewHint.textContent = 'Banner will be saved as paused/inactive';
+                        previewHint.style.color = 'var(--muted)';
+                    }
+                });
+
+                document.getElementById('sale-form').addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const btn = document.getElementById('sale-save-btn');
+                    btn.disabled = true;
+                    btn.textContent = 'Publishing…';
+
+                    try {
+                        const productId = document.getElementById('sale-product-select').value;
+                        const discountedPrice = document.getElementById('sale-discounted-price').value;
+                        const tagline = document.getElementById('sale-tagline').value.trim();
+                        const active = document.getElementById('sale-active-checkbox').checked;
+
+                        if (!productId) {
+                            toast('Please select a product to put on sale', 'error');
+                            return;
+                        }
+
+                        const res = await api('POST', '/api/sale', {
+                            productId: parseInt(productId),
+                            discountedPrice: parseFloat(discountedPrice),
+                            tagline,
+                            active
+                        });
+
+                        currentSale = res.sale;
+                        applySaleToUI(currentSale);
+                        toast(active ? '🔥 Sale posted & live at the top of the website!' : 'Sale saved (inactive)');
+                    } catch (err) {
+                        toast('Error saving sale: ' + err.message, 'error');
+                    } finally {
+                        btn.disabled = false;
+                        btn.innerHTML = '<i data-lucide="sparkles" style="width:15px;height:15px;color:#FFC107"></i> Update Top Banner Sale';
+                        if (window.lucide) lucide.createIcons({ nodes: [btn] });
+                    }
+                });
+
+                document.getElementById('sale-deactivate-btn').addEventListener('click', async () => {
+                    try {
+                        await api('DELETE', '/api/sale');
+                        if (currentSale) currentSale.active = false;
+                        document.getElementById('sale-active-checkbox').checked = false;
+                        applySaleToUI(currentSale);
+                        toast('Top sale banner deactivated.');
+                    } catch (err) {
+                        toast('Error: ' + err.message, 'error');
+                    }
+                });
+
+                function selectForSale(productId) {
+                    const select = document.getElementById('sale-product-select');
+                    select.value = productId;
+                    select.dispatchEvent(new Event('change'));
+                    const managerCard = document.getElementById('sale-manager-card');
+                    managerCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    document.getElementById('sale-discounted-price').focus();
+                    toast('Selected product for Top Sale Banner!');
+                }
+
+        // ── Payment Mode & Checkout Popup Management ──────────────────────────────────
+        let currentPaymentSettings = {
+            onlinePayments: true,
+            showPaymentPopup: true,
+            paymentMode: 'Cash Preferred / Apple Pay / Zelle Accepted',
+            popupTitle: 'WE ACCEPT APPLE PAY & ZELLE!',
+            popupMessage: 'Take a screenshot of your bag order summary and message @Vbarzzz on Instagram to complete your purchase. We accept Apple Pay, Zelle, and Cash!'
+        };
 
 async function loadSettings() {
-    try {
-        currentPaymentSettings = await api('GET', '/api/settings');
-        applyPaymentSettingsToAdmin(currentPaymentSettings);
-    } catch (e) {
-        console.warn('Failed to load settings:', e.message);
-    }
+try {
+currentPaymentSettings = await api('GET', '/api/settings');
+applyPaymentSettingsToAdmin(currentPaymentSettings);
+} catch (e) {
+console.warn('Failed to load settings:', e.message);
+}
 }
 
 function applyPaymentSettingsToAdmin(settings) {
-    if (!settings) return;
-    currentPaymentSettings = settings;
-    const isOnline = settings.onlinePayments !== false;
-    const isPopup = settings.showPaymentPopup !== false && isOnline;
-    const modeText = settings.paymentMode || (isOnline ? 'Cash Preferred / Apple Pay / Zelle Accepted' : 'Cash Only');
+if (!settings) return;
+currentPaymentSettings = settings;
+const isOnline = settings.onlinePayments !== false;
+const isPopup = settings.showPaymentPopup !== false && isOnline;
+const modeText = settings.paymentMode || (isOnline ? 'Cash Preferred / Apple Pay / Zelle Accepted' : 'Cash Only');
 
-    const toggleInput = document.getElementById('payment-toggle-input');
-    const badge = document.getElementById('payment-status-badge');
-    const badgeText = document.getElementById('payment-status-badge-text');
-    const descText = document.getElementById('payment-toggle-desc');
-    const btnOnline = document.getElementById('btn-mode-online');
-    const btnCash = document.getElementById('btn-mode-cash');
-    const previewPill = document.getElementById('preview-badge-pill');
-    const previewText = document.getElementById('preview-payment-text');
+const toggleInput = document.getElementById('payment-toggle-input');
+const badge = document.getElementById('payment-status-badge');
+const badgeText = document.getElementById('payment-status-badge-text');
+const descText = document.getElementById('payment-toggle-desc');
+const btnOnline = document.getElementById('btn-mode-online');
+const btnCash = document.getElementById('btn-mode-cash');
+const previewPill = document.getElementById('preview-badge-pill');
+const previewText = document.getElementById('preview-payment-text');
 
-    if (toggleInput) toggleInput.checked = isPopup;
+if (toggleInput) toggleInput.checked = isPopup;
 
-    if (badge && badgeText) {
-        if (isPopup) {
-            badge.className = 'payment-status-badge online';
-            badgeText.textContent = 'Popup Active (Apple Pay & Zelle)';
-        } else {
-            badge.className = 'payment-status-badge cash';
-            badgeText.textContent = isOnline ? 'Popup Hidden (Online Active)' : 'Popup Disabled (Cash Only)';
-        }
-    }
+if (badge && badgeText) {
+if (isPopup) {
+badge.className = 'payment-status-badge online';
+badgeText.textContent = 'Popup Active (Apple Pay & Zelle)';
+} else {
+badge.className = 'payment-status-badge cash';
+badgeText.textContent = isOnline ? 'Popup Hidden (Online Active)' : 'Popup Disabled (Cash Only)';
+}
+}
 
-    if (descText) {
-        descText.textContent = isPopup
-            ? 'When toggled ON: checkout triggers a popup message stating Apple Pay and Zelle are accepted.'
-            : 'When toggled OFF: popup message is disabled at checkout (store operates in Cash Only mode).';
-    }
+if (descText) {
+descText.textContent = isPopup
+? 'When toggled ON: checkout triggers a popup message stating Apple Pay and Zelle are accepted.'
+: 'When toggled OFF: popup message is disabled at checkout (store operates in Cash Only mode).';
+}
 
-    if (btnOnline && btnCash) {
-        btnOnline.classList.toggle('active', isPopup);
-        btnCash.classList.toggle('active', !isPopup);
-        btnCash.classList.toggle('mode-cash-btn', !isPopup);
-    }
+if (btnOnline && btnCash) {
+btnOnline.classList.toggle('active', isPopup);
+btnCash.classList.toggle('active', !isPopup);
+btnCash.classList.toggle('mode-cash-btn', !isPopup);
+}
 
-    if (previewPill && previewText) {
-        previewText.textContent = modeText;
-        previewPill.className = `preview-badge-pill ${isOnline ? 'online' : 'cash'}`;
-    }
+if (previewPill && previewText) {
+previewText.textContent = modeText;
+previewPill.className = `preview-badge-pill ${isOnline ? 'online' : 'cash'}`;
+}
 
-    if (window.lucide) lucide.createIcons();
+if (window.lucide) lucide.createIcons();
 }
 
 async function updatePaymentPopupMode(enablePopup) {
-    const isOnline = Boolean(enablePopup);
-    const defaultModeText = isOnline
-        ? 'Cash Preferred / Apple Pay / Zelle Accepted'
-        : 'Cash Only';
+const isOnline = Boolean(enablePopup);
+const defaultModeText = isOnline
+? 'Cash Preferred / Apple Pay / Zelle Accepted'
+: 'Cash Only';
 
-    try {
-        const res = await api('POST', '/api/settings', {
-            onlinePayments: isOnline,
-            showPaymentPopup: isOnline,
-            paymentMode: defaultModeText
-        });
-        currentPaymentSettings = res.settings;
-        applyPaymentSettingsToAdmin(currentPaymentSettings);
-        toast(isOnline
-            ? '✅ Checkout Popup Enabled! Customers now see Apple Pay & Zelle message'
-            : '💵 Checkout Popup Disabled. Store switched to Cash Only'
-        );
-    } catch (err) {
-        toast('Failed to update popup settings: ' + err.message, 'error');
-        applyPaymentSettingsToAdmin(currentPaymentSettings);
-    }
+try {
+const res = await api('POST', '/api/settings', {
+onlinePayments: isOnline,
+showPaymentPopup: isOnline,
+paymentMode: defaultModeText
+});
+currentPaymentSettings = res.settings;
+applyPaymentSettingsToAdmin(currentPaymentSettings);
+toast(isOnline
+? '✅ Checkout Popup Enabled! Customers now see Apple Pay & Zelle message'
+: '💵 Checkout Popup Disabled. Store switched to Cash Only'
+);
+} catch (err) {
+toast('Failed to update popup settings: ' + err.message, 'error');
+applyPaymentSettingsToAdmin(currentPaymentSettings);
+}
 }
 
 document.getElementById('payment-toggle-input').addEventListener('change', (e) => {
-    updatePaymentPopupMode(e.target.checked);
+updatePaymentPopupMode(e.target.checked);
 });
 
 document.getElementById('btn-mode-online').addEventListener('click', () => {
-    updatePaymentPopupMode(true);
+updatePaymentPopupMode(true);
 });
 
 document.getElementById('btn-mode-cash').addEventListener('click', () => {
-    updatePaymentPopupMode(false);
+updatePaymentPopupMode(false);
 });
 
 // Admin preview popup modal
