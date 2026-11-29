@@ -65,7 +65,7 @@ if (SUPABASE_URL && SUPABASE_KEY) {
 // ── Cloudinary ────────────────────────────────────────────────────────────────
 cloudinary.config({
     cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
-    api_key:    process.env.CLOUDINARY_API_KEY,
+    api_key: process.env.CLOUDINARY_API_KEY,
     api_secret: process.env.CLOUDINARY_API_SECRET,
 });
 
@@ -186,7 +186,7 @@ function uploadToCloudinary(buffer, filename) {
 
 // Local file fallback
 const PRODUCTS_FILE = path.join(__dirname, 'products.json');
-const readLocal  = () => JSON.parse(fs.readFileSync(PRODUCTS_FILE, 'utf8'));
+const readLocal = () => JSON.parse(fs.readFileSync(PRODUCTS_FILE, 'utf8'));
 const writeLocal = (p) => fs.writeFileSync(PRODUCTS_FILE, JSON.stringify(p, null, 2));
 
 // Local sale fallback
@@ -479,7 +479,7 @@ app.post('/api/supabase/sync', requireAuth, async (req, res) => {
 
         const currentSale = readSaleLocal();
         if (currentSale) {
-            await supabase.from('sales').upsert({ id: 1, data: currentSale }).catch(() => {});
+            await supabase.from('sales').upsert({ id: 1, data: currentSale }).catch(() => { });
         }
 
         const currentSettings = readSettingsLocal();
@@ -513,9 +513,9 @@ app.post('/api/products', requireAuth, upload.single('image'), async (req, res) 
     try {
         const body = req.body;
         let prices = {};
-        try { prices = JSON.parse(body.prices || '{}'); } catch {}
+        try { prices = JSON.parse(body.prices || '{}'); } catch { }
         let flavors;
-        try { const f = JSON.parse(body.flavors || 'null'); if (f && Object.keys(f).length) flavors = f; } catch {}
+        try { const f = JSON.parse(body.flavors || 'null'); if (f && Object.keys(f).length) flavors = f; } catch { }
 
         let imgUrl = body.existingImg || '';
         if (req.file) {
@@ -555,9 +555,9 @@ app.put('/api/products/:id', requireAuth, upload.single('image'), async (req, re
         const id = parseInt(req.params.id);
         const body = req.body;
         let prices = {};
-        try { prices = JSON.parse(body.prices || '{}'); } catch {}
+        try { prices = JSON.parse(body.prices || '{}'); } catch { }
         let flavors;
-        try { const f = JSON.parse(body.flavors || 'null'); if (f && Object.keys(f).length) flavors = f; } catch {}
+        try { const f = JSON.parse(body.flavors || 'null'); if (f && Object.keys(f).length) flavors = f; } catch { }
 
         let imgUrl = body.existingImg || '';
         if (req.file) {

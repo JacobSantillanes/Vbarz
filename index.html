@@ -236,9 +236,9 @@
         </div>
 
         <!-- CHECKOUT PAYMENT POPUP MODAL (Apple Pay & Zelle Notice) -->
-        <div id="checkout-popup-overlay" class="checkout-popup-overlay hidden">
+        <div id="checkout-popup-overlay" class="checkout-popup-overlay hidden" style="display:none">
             <div class="checkout-popup-card">
-                <button class="checkout-popup-close" id="close-checkout-popup" aria-label="Close popup">✕</button>
+                <button class="checkout-popup-close" id="close-checkout-popup" onclick="document.getElementById('checkout-popup-overlay').classList.add('hidden');document.getElementById('checkout-popup-overlay').style.display='none'" aria-label="Close popup">✕</button>
                 <div class="checkout-popup-badge">
                     <i data-lucide="zap" class="icon-tiny"></i>
                     <span>PAYMENT NOTICE</span>
@@ -259,7 +259,7 @@
                         <span>Continue to Instagram</span>
                         <i data-lucide="arrow-right" class="icon-tiny"></i>
                     </button>
-                    <button class="btn-popup-dismiss" id="btn-popup-dismiss">Back to Bag</button>
+                    <button class="btn-popup-dismiss" id="btn-popup-dismiss" onclick="document.getElementById('checkout-popup-overlay').classList.add('hidden');document.getElementById('checkout-popup-overlay').style.display='none'">Back to Bag</button>
                 </div>
             </div>
         </div>

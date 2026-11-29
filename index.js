@@ -195,7 +195,7 @@ const DEFAULT_PRODUCTS = [
     },
     {
         id: 32, name: "2g Blinker Disposable + Preroll", type: "Disposable", category: "Vapes", price: 35, prices: { "1 qty": 35, "2 qty": 60, "4 qty": 100, "5 qty": 110 }, img: "5956530924546017803.jpg",
-         flavors: {
+        flavors: {
             "Juicy watermelon(H) x Baja burst(I)": "5956530924546017803.jpg",
             "Orange crush(H x Blue Razz(S)": "5956530924546017803.jpg",
             "Island Punch(H) x Peach Ringz/S)": "5956530924546017803.jpg",
@@ -436,12 +436,14 @@ document.addEventListener('DOMContentLoaded', async () => {
     const openCheckoutPopup = () => {
         if (!checkoutPopupOverlay) return;
         checkoutPopupOverlay.classList.remove('hidden');
+        checkoutPopupOverlay.style.display = 'flex';
         if (window.lucide) window.lucide.createIcons();
     };
 
     const closeCheckoutPopupModal = () => {
         if (!checkoutPopupOverlay) return;
         checkoutPopupOverlay.classList.add('hidden');
+        checkoutPopupOverlay.style.display = 'none';
     };
 
     if (closeCheckoutPopup) closeCheckoutPopup.addEventListener('click', closeCheckoutPopupModal);
@@ -614,7 +616,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
 
     document.getElementById('sb-logout-btn').addEventListener('click', async () => {
-        await fetch('/api/logout', { method: 'POST', credentials: 'include' }).catch(() => {});
+        await fetch('/api/logout', { method: 'POST', credentials: 'include' }).catch(() => { });
         adminLoggedIn.classList.add('hidden');
         adminLoginForm.classList.remove('hidden');
         document.getElementById('sb-username').value = '';
