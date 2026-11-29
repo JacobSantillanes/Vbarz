@@ -232,6 +232,70 @@ async function dbSaveSale(sale) {
     }
 }
 
+// ── Store Settings (Payment Mode & Checkout Popup) ───────────────────────────
+const SETTINGS_FILE = path.join(__dirname, 'settings.json');
+const DEFAULT_SETTINGS = {
+    onlinePayments: true,
+    showPaymentPopup: true,
+    paymentMode: 'Cash Preferred / Apple Pay / Zelle Accepted',
+    popupTitle: 'WE ACCEPT APPLE PAY & ZELLE!',
+    popupMessage: 'Take a screenshot of your bag order summary and message @Vbarzzz on Instagram to complete your purchase. We accept Apple Pay, Zelle, and Cash!',
+    updatedAt: new Date().toISOString()
+};
+
+const readSettingsLocal = () => {
+    try {
+        if (!fs.existsSync(SETTINGS_FILE)) {
+            fs.writeFileSync(SETTINGS_FILE, JSON.stringify(DEFAULT_SETTINGS, null, 2));
+            return DEFAULT_SETTINGS;
+        }
+        return JSON.parse(fs.readFileSync(SETTINGS_FILE, 'utf8'));
+    } catch {
+        return DEFAULT_SETTINGS;
+    }
+};
+
+const writeSettingsLocal = (settings) => {
+    try {
+        fs.writeFileSync(SETTINGS_FILE, JSON.stringify(settings, null, 2));
+    } catch (e) {
+        console.warn('Failed to write settings.json:', e.message);
+    }
+};
+
+async function dbGetSettings() {
+    if (!isSupabaseAvailable()) return readSettingsLocal();
+    try {
+        const { data, error } = await supabase
+            .from('settings')
+            .select('data')
+            .eq('id', 1)
+            .single();
+        if (error) {
+            handleSupabaseError(error, 'dbGetSettings');
+            return readSettingsLocal();
+        }
+        if (data && data.data) return data.data;
+    } catch (e) {
+        handleSupabaseError(e, 'dbGetSettings exception');
+    }
+    return readSettingsLocal();
+}
+
+async function dbSaveSettings(settings) {
+    writeSettingsLocal(settings);
+    if (isSupabaseAvailable()) {
+        try {
+            const { error } = await supabase
+                .from('settings')
+                .upsert({ id: 1, data: settings });
+            if (error) handleSupabaseError(error, 'dbSaveSettings');
+        } catch (e) {
+            handleSupabaseError(e, 'dbSaveSettings exception');
+        }
+    }
+}
+
 // Supabase helpers with automatic local fallback
 async function dbGetAll() {
     if (!isSupabaseAvailable()) return readLocal();
@@ -416,6 +480,11 @@ app.post('/api/supabase/sync', requireAuth, async (req, res) => {
         const currentSale = readSaleLocal();
         if (currentSale) {
             await supabase.from('sales').upsert({ id: 1, data: currentSale }).catch(() => {});
+        }
+
+        const currentSettings = readSettingsLocal();
+        if (currentSettings) {
+            await supabase.from('settings').upsert({ id: 1, data: currentSettings }).catch(() => {});
         }
 
         res.json({
@@ -612,6 +681,54 @@ app.delete('/api/sale', requireAuth, async (req, res) => {
         await dbSaveSale(updated);
         res.json({ success: true, message: 'Sale banner deactivated' });
     } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+// ── Store Settings API (Checkout Popup & Payment Mode) ────────────────────────
+app.get('/api/settings', async (req, res) => {
+    try {
+        const settings = await dbGetSettings();
+        res.json(settings);
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+app.post('/api/settings', requireAuth, async (req, res) => {
+    try {
+        const { onlinePayments, showPaymentPopup, paymentMode, popupTitle, popupMessage } = req.body;
+        const current = await dbGetSettings();
+
+        const isOnline = onlinePayments !== undefined ? Boolean(onlinePayments) : current.onlinePayments;
+        const isPopup = showPaymentPopup !== undefined ? Boolean(showPaymentPopup) : isOnline;
+
+        const defaultModeText = isOnline
+            ? 'Cash Preferred / Apple Pay / Zelle Accepted'
+            : 'Cash Only';
+
+        const modeText = (paymentMode && typeof paymentMode === 'string' && paymentMode.trim())
+            ? paymentMode.trim()
+            : defaultModeText;
+
+        const updated = {
+            ...current,
+            onlinePayments: isOnline,
+            showPaymentPopup: isPopup,
+            paymentMode: modeText,
+            popupTitle: (popupTitle && typeof popupTitle === 'string' && popupTitle.trim())
+                ? popupTitle.trim()
+                : (current.popupTitle || 'WE ACCEPT APPLE PAY & ZELLE!'),
+            popupMessage: (popupMessage && typeof popupMessage === 'string' && popupMessage.trim())
+                ? popupMessage.trim()
+                : (current.popupMessage || 'Take a screenshot of your bag order summary and message @Vbarzzz on Instagram to complete your purchase. We accept Apple Pay, Zelle, and Cash!'),
+            updatedAt: new Date().toISOString()
+        };
+
+        await dbSaveSettings(updated);
+        res.json({ success: true, settings: updated });
+    } catch (err) {
+        console.error('Error saving settings:', err);
         res.status(500).json({ error: err.message });
     }
 });

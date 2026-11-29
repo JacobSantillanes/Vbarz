@@ -166,7 +166,13 @@
                 <div class="menu-header">
                     <div>
                         <h2 class="menu-title">Menu</h2>
-                        <p class="menu-subtitle">Curated for the Bay Area</p>
+                        <div class="menu-subtitle-row">
+                            <p class="menu-subtitle">Curated for the Bay Area</p>
+                            <div class="menu-payment-pill mode-online" id="menu-payment-pill">
+                                <span class="payment-status-dot" id="menu-payment-dot"></span>
+                                <span id="menu-payment-text">Cash Preferred / Apple Pay / Zelle Accepted</span>
+                            </div>
+                        </div>
                     </div>
                     <div class="menu-filters" id="category-filters">
                         <button class="filter-btn active" data-category="All">All</button>
@@ -206,6 +212,16 @@
                 <!-- Cart items injected by JS -->
             </div>
             <div class="cart-footer">
+                <div class="cart-payment-notice mode-online" id="cart-payment-notice">
+                    <div class="cart-payment-header">
+                        <i data-lucide="wallet" class="icon-tiny" id="cart-payment-icon"></i>
+                        <span class="cart-payment-label">Payment Accepted</span>
+                    </div>
+                    <div class="cart-payment-value" id="cart-payment-text">
+                        Cash Preferred / Apple Pay / Zelle Accepted
+                    </div>
+                </div>
+
                 <div class="checkout-notice">
                     <i data-lucide="camera"></i>
                     <span>Screenshot your order &amp; send it to <strong>@Vbarzzz</strong> on Instagram to complete your
@@ -216,6 +232,35 @@
                     <span id="cart-total-price">$0</span>
                 </div>
                 <button class="btn-checkout">Checkout</button>
+            </div>
+        </div>
+
+        <!-- CHECKOUT PAYMENT POPUP MODAL (Apple Pay & Zelle Notice) -->
+        <div id="checkout-popup-overlay" class="checkout-popup-overlay hidden">
+            <div class="checkout-popup-card">
+                <button class="checkout-popup-close" id="close-checkout-popup" aria-label="Close popup">✕</button>
+                <div class="checkout-popup-badge">
+                    <i data-lucide="zap" class="icon-tiny"></i>
+                    <span>PAYMENT NOTICE</span>
+                </div>
+                <h3 class="checkout-popup-title" id="checkout-popup-title">
+                    WE ACCEPT <span class="text-yellow">APPLE PAY</span> &amp; <span class="text-blue">ZELLE</span>!
+                </h3>
+                <div class="checkout-payment-tags">
+                    <span class="pay-tag apple"><i data-lucide="smartphone" class="icon-tiny"></i> Apple Pay</span>
+                    <span class="pay-tag zelle"><i data-lucide="zap" class="icon-tiny"></i> Zelle</span>
+                    <span class="pay-tag cash"><i data-lucide="banknote" class="icon-tiny"></i> Cash Preferred</span>
+                </div>
+                <p class="checkout-popup-message" id="checkout-popup-message">
+                    Take a screenshot of your bag order summary and message <strong>@Vbarzzz</strong> on Instagram to complete your purchase. We accept Apple Pay, Zelle, and Cash!
+                </p>
+                <div class="checkout-popup-btns">
+                    <button class="btn-popup-proceed" id="btn-popup-proceed">
+                        <span>Continue to Instagram</span>
+                        <i data-lucide="arrow-right" class="icon-tiny"></i>
+                    </button>
+                    <button class="btn-popup-dismiss" id="btn-popup-dismiss">Back to Bag</button>
+                </div>
             </div>
         </div>
 
@@ -236,6 +281,7 @@
                     <div class="footer-info">
                         <div><i data-lucide="map-pin" class="icon-small"></i> Bay Area & Surrounding Cities</div>
                         <div><i data-lucide="clock" class="icon-small"></i> 10AM - 10PM DAILY</div>
+                        <div id="footer-payment-info"><i data-lucide="wallet" class="icon-small" id="footer-payment-icon"></i> <span id="footer-payment-text">Cash Preferred / Apple Pay / Zelle Accepted</span></div>
                     </div>
                 </div>
                 <div class="footer-social-col">

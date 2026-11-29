@@ -425,12 +425,56 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
     });
 
+    // ── Checkout Popup Modal Logic ───────────────────────────────────────────
+    const checkoutPopupOverlay = document.getElementById('checkout-popup-overlay');
+    const closeCheckoutPopup = document.getElementById('close-checkout-popup');
+    const btnPopupProceed = document.getElementById('btn-popup-proceed');
+    const btnPopupDismiss = document.getElementById('btn-popup-dismiss');
+    const checkoutPopupTitle = document.getElementById('checkout-popup-title');
+    const checkoutPopupMessage = document.getElementById('checkout-popup-message');
+
+    const openCheckoutPopup = () => {
+        if (!checkoutPopupOverlay) return;
+        checkoutPopupOverlay.classList.remove('hidden');
+        if (window.lucide) window.lucide.createIcons();
+    };
+
+    const closeCheckoutPopupModal = () => {
+        if (!checkoutPopupOverlay) return;
+        checkoutPopupOverlay.classList.add('hidden');
+    };
+
+    if (closeCheckoutPopup) closeCheckoutPopup.addEventListener('click', closeCheckoutPopupModal);
+    if (btnPopupDismiss) btnPopupDismiss.addEventListener('click', closeCheckoutPopupModal);
+    if (btnPopupProceed) {
+        btnPopupProceed.addEventListener('click', () => {
+            closeCheckoutPopupModal();
+            window.location.href = 'https://instagram.com/Vbarzzz';
+        });
+    }
+    if (checkoutPopupOverlay) {
+        checkoutPopupOverlay.addEventListener('click', (e) => {
+            if (e.target === checkoutPopupOverlay) closeCheckoutPopupModal();
+        });
+    }
+
     const checkoutBtn = document.querySelector('.btn-checkout');
     if (checkoutBtn) {
         checkoutBtn.addEventListener('click', () => {
             if (cart.length > 0) {
-                alert('📸 Almost done!\n\nScreenshot your order summary and send it to @Vbarzzz on Instagram to complete your purchase.\n\nWe\'ll redirect you to Instagram now.');
-                window.location.href = 'https://instagram.com/Vbarzzz';
+                // Check if admin enabled the payment popup
+                const isPopupEnabled = currentSettings && currentSettings.showPaymentPopup !== false && currentSettings.onlinePayments !== false;
+                if (isPopupEnabled) {
+                    openCheckoutPopup();
+                } else {
+                    const isCashOnly = currentSettings && currentSettings.onlinePayments === false;
+                    if (isCashOnly) {
+                        alert('⚠️ NOTE: We are currently CASH ONLY.\nPlease have exact cash ready at pickup or delivery.\n\nScreenshot your order summary and send it to @Vbarzzz on Instagram to complete your purchase.\n\nWe\'ll redirect you to Instagram now.');
+                    } else {
+                        alert('📸 Almost done!\n\nScreenshot your order summary and send it to @Vbarzzz on Instagram to complete your purchase.\n\nWe\'ll redirect you to Instagram now.');
+                    }
+                    window.location.href = 'https://instagram.com/Vbarzzz';
+                }
             } else {
                 alert('Your bag is empty!');
             }
@@ -880,7 +924,72 @@ document.addEventListener('DOMContentLoaded', async () => {
         PRODUCTS = DEFAULT_PRODUCTS;
     }
 
+    // ── Payment Settings (Apple Pay & Zelle Popup / Cash Only) ───────────────
+    let currentSettings = {
+        onlinePayments: true,
+        showPaymentPopup: true,
+        paymentMode: 'Cash Preferred / Apple Pay / Zelle Accepted',
+        popupTitle: 'WE ACCEPT APPLE PAY & ZELLE!',
+        popupMessage: 'Take a screenshot of your bag order summary and message @Vbarzzz on Instagram to complete your purchase. We accept Apple Pay, Zelle, and Cash!'
+    };
+
+    const applyPaymentSettings = (settings) => {
+        if (!settings) return;
+        currentSettings = settings;
+        const isOnline = settings.onlinePayments !== false;
+        const modeText = settings.paymentMode || (isOnline ? 'Cash Preferred / Apple Pay / Zelle Accepted' : 'Cash Only');
+
+        // Cart notice in bag drawer
+        const cartPaymentNotice = document.getElementById('cart-payment-notice');
+        const cartPaymentText = document.getElementById('cart-payment-text');
+        const cartPaymentIcon = document.getElementById('cart-payment-icon');
+        if (cartPaymentText) cartPaymentText.textContent = modeText;
+        if (cartPaymentNotice) {
+            cartPaymentNotice.classList.toggle('mode-cash', !isOnline);
+            cartPaymentNotice.classList.toggle('mode-online', isOnline);
+        }
+        if (cartPaymentIcon) {
+            cartPaymentIcon.setAttribute('data-lucide', isOnline ? 'wallet' : 'banknote');
+        }
+
+        // Menu pill
+        const menuPaymentPill = document.getElementById('menu-payment-pill');
+        const menuPaymentText = document.getElementById('menu-payment-text');
+        if (menuPaymentText) menuPaymentText.textContent = modeText;
+        if (menuPaymentPill) {
+            menuPaymentPill.classList.toggle('mode-cash', !isOnline);
+            menuPaymentPill.classList.toggle('mode-online', isOnline);
+        }
+
+        // Footer text
+        const footerPaymentText = document.getElementById('footer-payment-text');
+        if (footerPaymentText) footerPaymentText.textContent = modeText;
+
+        // Popup texts
+        if (checkoutPopupTitle && settings.popupTitle) {
+            checkoutPopupTitle.innerHTML = settings.popupTitle.replace('APPLE PAY', '<span class="text-yellow">APPLE PAY</span>').replace('ZELLE', '<span class="text-blue">ZELLE</span>');
+        }
+        if (checkoutPopupMessage && settings.popupMessage) {
+            checkoutPopupMessage.innerHTML = settings.popupMessage.replace('@Vbarzzz', '<strong>@Vbarzzz</strong>');
+        }
+
+        if (window.lucide) window.lucide.createIcons();
+    };
+
+    const loadSettings = async () => {
+        try {
+            const res = await fetch('/api/settings');
+            if (res.ok) {
+                const data = await res.json();
+                applyPaymentSettings(data);
+            }
+        } catch (e) {
+            console.warn('Failed to load settings:', e);
+        }
+    };
+
     await initSaleBanner();
+    await loadSettings();
     renderProducts();
 
 });

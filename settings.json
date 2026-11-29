@@ -1,0 +1,8 @@
+{
+  "onlinePayments": true,
+  "showPaymentPopup": true,
+  "paymentMode": "Cash Preferred / Apple Pay / Zelle Accepted",
+  "popupTitle": "WE ACCEPT APPLE PAY & ZELLE!",
+  "popupMessage": "Take a screenshot of your bag order summary and message @Vbarzzz on Instagram to complete your purchase. We accept Apple Pay, Zelle, and Cash!",
+  "updatedAt": "2026-11-29T14:40:00.000Z"
+}

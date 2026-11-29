@@ -384,6 +384,260 @@
             gap: 0.75rem;
         }
 
+        /* ── Payment & Checkout Popup Manager Card ── */
+        .payment-manager-card {
+            background: var(--surface);
+            border: 2px solid rgba(0, 51, 204, 0.55);
+            box-shadow: 6px 6px 0px rgba(255, 193, 7, 0.45);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        .payment-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .payment-card-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .payment-badge-icon {
+            width: 38px;
+            height: 38px;
+            background: rgba(0, 51, 204, 0.25);
+            border: 1.5px solid var(--blue);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+        .payment-card-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 0.02em;
+        }
+        .payment-card-subtitle {
+            font-size: 0.8rem;
+            color: var(--muted);
+            margin-top: 0.15rem;
+        }
+        .payment-status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.4rem 0.85rem;
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+        .payment-status-badge.online {
+            background: rgba(34, 197, 94, 0.15);
+            color: #4ade80;
+            border: 1.5px solid rgba(34, 197, 94, 0.4);
+        }
+        .payment-status-badge.cash {
+            background: rgba(239, 68, 68, 0.18);
+            color: #f87171;
+            border: 1.5px solid rgba(239, 68, 68, 0.5);
+        }
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        .payment-status-badge.online .status-dot { background: #4ade80; box-shadow: 0 0 6px #4ade80; }
+        .payment-status-badge.cash .status-dot { background: #ef4444; box-shadow: 0 0 6px #ef4444; }
+
+        .payment-controls-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        /* Master toggle row */
+        .payment-toggle-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #000;
+            border: 1.5px solid var(--border);
+            padding: 1.15rem 1.35rem;
+            gap: 1.25rem;
+            flex-wrap: wrap;
+        }
+        .payment-toggle-info {
+            flex: 1;
+            min-width: 250px;
+        }
+        .payment-toggle-heading {
+            font-size: 1rem;
+            font-weight: 800;
+            color: #fff;
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+        .payment-toggle-desc {
+            font-size: 0.82rem;
+            color: var(--muted);
+            line-height: 1.4;
+            display: block;
+        }
+
+        /* Neo-brutalist Switch */
+        .payment-switch {
+            position: relative;
+            display: inline-block;
+            width: 70px;
+            height: 38px;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+        .payment-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .payment-slider {
+            position: absolute;
+            inset: 0;
+            background-color: #ef4444;
+            border: 2px solid #000;
+            box-shadow: 3px 3px 0 #000;
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .payment-slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 26px;
+            left: 4px;
+            bottom: 4px;
+            background-color: #fff;
+            border: 1.5px solid #000;
+            box-shadow: 1px 1px 0 #000;
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .payment-switch input:checked + .payment-slider {
+            background-color: #22c55e;
+        }
+        .payment-switch input:checked + .payment-slider:before {
+            transform: translateX(32px);
+        }
+
+        /* Segmented Buttons */
+        .payment-segmented-control {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        @media (max-width: 640px) {
+            .payment-segmented-control { grid-template-columns: 1fr; }
+        }
+        .payment-segment-btn {
+            background: #000;
+            border: 2px solid var(--border);
+            padding: 1rem;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            transition: all 0.15s;
+            color: #fff;
+        }
+        .payment-segment-btn:hover {
+            border-color: #FFC107;
+            transform: translate(-1px, -1px);
+        }
+        .payment-segment-btn.active {
+            border: 2px solid #FFC107;
+            background: rgba(255, 193, 7, 0.08);
+            box-shadow: 4px 4px 0 #000;
+        }
+        .payment-segment-btn.active.mode-cash-btn {
+            border-color: var(--red);
+            background: rgba(168, 29, 42, 0.15);
+            box-shadow: 4px 4px 0 var(--red);
+        }
+        .segment-icon {
+            font-size: 1.5rem;
+            line-height: 1;
+            flex-shrink: 0;
+        }
+        .segment-text-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.15rem;
+        }
+        .segment-title {
+            font-weight: 800;
+            font-size: 0.92rem;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+        .segment-caption {
+            font-size: 0.75rem;
+            color: var(--muted);
+        }
+
+        /* Preview Box */
+        .payment-preview-box {
+            background: #000;
+            border: 1.5px dashed rgba(255, 255, 255, 0.2);
+            padding: 1rem 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .payment-preview-left {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+        .payment-preview-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+        .preview-badge-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.35rem 0.8rem;
+            font-size: 0.85rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            border: 1.5px solid #000;
+            box-shadow: 2.5px 2.5px 0 #000;
+        }
+        .preview-badge-pill.online {
+            background: #0c1033;
+            color: #FFC107;
+            border-color: #FFC107;
+        }
+        .preview-badge-pill.cash {
+            background: var(--red);
+            color: #fff;
+            border-color: #000;
+            box-shadow: 2.5px 2.5px 0 #FFC107;
+        }
+
         .quota-warning-banner {
             background: rgba(255, 193, 7, 0.12);
             border: 1.5px solid #FFC107;
@@ -669,6 +923,98 @@
                     </div>
                 </div>
             </form>
+        </div>
+
+        <!-- ── PAYMENT METHOD & CHECKOUT POPUP CONTROL ── -->
+        <div class="payment-manager-card" id="payment-manager-card">
+            <div class="payment-card-header">
+                <div class="payment-card-title-wrap">
+                    <div class="payment-badge-icon">💳</div>
+                    <div>
+                        <div class="payment-card-title">Checkout Popup Message &amp; Payment Methods</div>
+                        <div class="payment-card-subtitle">Control whether the checkout popup appears informing users that Apple Pay &amp; Zelle are accepted, or switch to Cash Only</div>
+                    </div>
+                </div>
+                <div class="payment-status-badge online" id="payment-status-badge">
+                    <span class="status-dot"></span>
+                    <span id="payment-status-badge-text">Popup Active (Apple Pay &amp; Zelle)</span>
+                </div>
+            </div>
+
+            <div class="payment-controls-wrap">
+                <!-- Master Toggle Row -->
+                <div class="payment-toggle-row">
+                    <div class="payment-toggle-info">
+                        <span class="payment-toggle-heading">Show Apple Pay &amp; Zelle Popup at Checkout</span>
+                        <span class="payment-toggle-desc" id="payment-toggle-desc">
+                            When toggled ON: checkout triggers a popup message stating Apple Pay and Zelle are accepted. When toggled OFF: popup is disabled and store indicates Cash Only.
+                        </span>
+                    </div>
+
+                    <label class="payment-switch" title="Toggle Apple Pay & Zelle Checkout Popup">
+                        <input type="checkbox" id="payment-toggle-input" checked>
+                        <span class="payment-slider"></span>
+                    </label>
+                </div>
+
+                <!-- Segmented Quick-Mode Buttons -->
+                <div class="payment-segmented-control">
+                    <button type="button" class="payment-segment-btn active" id="btn-mode-online" data-mode="online">
+                        <span class="segment-icon">💳</span>
+                        <div class="segment-text-group">
+                            <span class="segment-title">Apple Pay &amp; Zelle Popup (ON)</span>
+                            <span class="segment-caption">Shows checkout popup message: Apple Pay, Zelle &amp; Cash Accepted</span>
+                        </div>
+                    </button>
+                    <button type="button" class="payment-segment-btn" id="btn-mode-cash" data-mode="cash">
+                        <span class="segment-icon">💵</span>
+                        <div class="segment-text-group">
+                            <span class="segment-title">Cash Only / Hide Popup (OFF)</span>
+                            <span class="segment-caption">Hides the online payment popup; indicates Cash Only across the store</span>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Live Customer Bag & Checkout Preview -->
+                <div class="payment-preview-box">
+                    <div class="payment-preview-left">
+                        <span class="payment-preview-label">Live Checkout Status:</span>
+                        <span class="preview-badge-pill online" id="preview-badge-pill">
+                            <i data-lucide="wallet" style="width:15px;height:15px"></i>
+                            <span id="preview-payment-text">Cash Preferred / Apple Pay / Zelle Accepted</span>
+                        </span>
+                    </div>
+                    <div>
+                        <button type="button" class="btn btn-ghost" id="btn-test-popup" style="font-size:0.8rem;border-color:#FFC107;color:#FFC107">
+                            <i data-lucide="eye" style="width:14px;height:14px"></i> Preview Checkout Popup
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Popup Preview Modal -->
+        <div id="admin-popup-preview-overlay" class="checkout-popup-overlay hidden" style="position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:400;display:flex;align-items:center;justify-content:center;padding:1.5rem">
+            <div class="checkout-popup-card" style="position:relative;max-width:480px;width:100%;background:#0c1033;border:3px solid #FFC107;box-shadow:10px 10px 0 #000;padding:2rem;color:#fff;text-align:center">
+                <button type="button" class="checkout-popup-close" id="close-admin-preview" aria-label="Close preview" style="position:absolute;top:1rem;right:1rem;background:rgba(0,0,0,0.5);border:2px solid rgba(255,255,255,0.3);color:#fff;width:34px;height:34px;cursor:pointer">✕</button>
+                <div class="checkout-popup-badge" style="display:inline-block;background:#FFC107;color:#000;font-weight:900;padding:0.25rem 0.65rem;border:2px solid #000;margin-bottom:1rem;font-size:0.75rem;text-transform:uppercase">
+                    ⚡ CHECKOUT POPUP PREVIEW
+                </div>
+                <h3 class="checkout-popup-title" style="font-size:1.5rem;font-weight:900;margin-bottom:1rem;text-transform:uppercase;font-style:italic">
+                    WE ACCEPT <span style="color:#FFC107">APPLE PAY</span> &amp; <span style="color:#0033CC">ZELLE</span>!
+                </h3>
+                <div class="checkout-payment-tags" style="display:flex;justify-content:center;gap:0.5rem;margin-bottom:1.25rem;flex-wrap:wrap">
+                    <span style="background:#000;color:#fff;padding:0.35rem 0.75rem;border:1.5px solid rgba(255,255,255,0.4);font-weight:900;font-size:0.82rem">🍏 Apple Pay</span>
+                    <span style="background:rgba(168,85,247,0.25);color:#d8b4fe;padding:0.35rem 0.75rem;border:1.5px solid #A855F7;font-weight:900;font-size:0.82rem">⚡ Zelle</span>
+                    <span style="background:rgba(34,197,94,0.25);color:#86efac;padding:0.35rem 0.75rem;border:1.5px solid #22c55e;font-weight:900;font-size:0.82rem">💵 Cash Preferred</span>
+                </div>
+                <p style="font-size:0.92rem;line-height:1.5;color:rgba(255,255,255,0.9);margin-bottom:1.5rem">
+                    Take a screenshot of your bag order summary and message <strong style="color:#FFC107">@Vbarzzz</strong> on Instagram to complete your purchase. We accept Apple Pay, Zelle, and Cash!
+                </p>
+                <button type="button" class="btn-popup-proceed" id="btn-close-admin-preview" style="width:100%;padding:0.75rem;background:#FFC107;color:#000;font-weight:900;border:2px solid #000;cursor:pointer;text-transform:uppercase;font-style:italic">
+                    Close Preview
+                </button>
+            </div>
         </div>
 
         <!-- Toolbar -->
@@ -961,6 +1307,7 @@ async function loadProducts() {
         renderTable();
         populateSaleProductDropdown();
         await loadSale();
+        await loadSettings();
     } catch (e) {
         console.error('Error loading products:', e);
         if (e.message && e.message.includes('exceed_egress_quota')) {
@@ -1481,6 +1828,135 @@ function selectForSale(productId) {
     managerCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
     document.getElementById('sale-discounted-price').focus();
     toast('Selected product for Top Sale Banner!');
+}
+
+// ── Payment Mode & Checkout Popup Management ──────────────────────────────────
+let currentPaymentSettings = {
+    onlinePayments: true,
+    showPaymentPopup: true,
+    paymentMode: 'Cash Preferred / Apple Pay / Zelle Accepted',
+    popupTitle: 'WE ACCEPT APPLE PAY & ZELLE!',
+    popupMessage: 'Take a screenshot of your bag order summary and message @Vbarzzz on Instagram to complete your purchase. We accept Apple Pay, Zelle, and Cash!'
+};
+
+async function loadSettings() {
+    try {
+        currentPaymentSettings = await api('GET', '/api/settings');
+        applyPaymentSettingsToAdmin(currentPaymentSettings);
+    } catch (e) {
+        console.warn('Failed to load settings:', e.message);
+    }
+}
+
+function applyPaymentSettingsToAdmin(settings) {
+    if (!settings) return;
+    currentPaymentSettings = settings;
+    const isOnline = settings.onlinePayments !== false;
+    const isPopup = settings.showPaymentPopup !== false && isOnline;
+    const modeText = settings.paymentMode || (isOnline ? 'Cash Preferred / Apple Pay / Zelle Accepted' : 'Cash Only');
+
+    const toggleInput = document.getElementById('payment-toggle-input');
+    const badge = document.getElementById('payment-status-badge');
+    const badgeText = document.getElementById('payment-status-badge-text');
+    const descText = document.getElementById('payment-toggle-desc');
+    const btnOnline = document.getElementById('btn-mode-online');
+    const btnCash = document.getElementById('btn-mode-cash');
+    const previewPill = document.getElementById('preview-badge-pill');
+    const previewText = document.getElementById('preview-payment-text');
+
+    if (toggleInput) toggleInput.checked = isPopup;
+
+    if (badge && badgeText) {
+        if (isPopup) {
+            badge.className = 'payment-status-badge online';
+            badgeText.textContent = 'Popup Active (Apple Pay & Zelle)';
+        } else {
+            badge.className = 'payment-status-badge cash';
+            badgeText.textContent = isOnline ? 'Popup Hidden (Online Active)' : 'Popup Disabled (Cash Only)';
+        }
+    }
+
+    if (descText) {
+        descText.textContent = isPopup
+            ? 'When toggled ON: checkout triggers a popup message stating Apple Pay and Zelle are accepted.'
+            : 'When toggled OFF: popup message is disabled at checkout (store operates in Cash Only mode).';
+    }
+
+    if (btnOnline && btnCash) {
+        btnOnline.classList.toggle('active', isPopup);
+        btnCash.classList.toggle('active', !isPopup);
+        btnCash.classList.toggle('mode-cash-btn', !isPopup);
+    }
+
+    if (previewPill && previewText) {
+        previewText.textContent = modeText;
+        previewPill.className = `preview-badge-pill ${isOnline ? 'online' : 'cash'}`;
+    }
+
+    if (window.lucide) lucide.createIcons();
+}
+
+async function updatePaymentPopupMode(enablePopup) {
+    const isOnline = Boolean(enablePopup);
+    const defaultModeText = isOnline
+        ? 'Cash Preferred / Apple Pay / Zelle Accepted'
+        : 'Cash Only';
+
+    try {
+        const res = await api('POST', '/api/settings', {
+            onlinePayments: isOnline,
+            showPaymentPopup: isOnline,
+            paymentMode: defaultModeText
+        });
+        currentPaymentSettings = res.settings;
+        applyPaymentSettingsToAdmin(currentPaymentSettings);
+        toast(isOnline
+            ? '✅ Checkout Popup Enabled! Customers now see Apple Pay & Zelle message'
+            : '💵 Checkout Popup Disabled. Store switched to Cash Only'
+        );
+    } catch (err) {
+        toast('Failed to update popup settings: ' + err.message, 'error');
+        applyPaymentSettingsToAdmin(currentPaymentSettings);
+    }
+}
+
+document.getElementById('payment-toggle-input').addEventListener('change', (e) => {
+    updatePaymentPopupMode(e.target.checked);
+});
+
+document.getElementById('btn-mode-online').addEventListener('click', () => {
+    updatePaymentPopupMode(true);
+});
+
+document.getElementById('btn-mode-cash').addEventListener('click', () => {
+    updatePaymentPopupMode(false);
+});
+
+// Admin preview popup modal
+const adminPopupPreviewOverlay = document.getElementById('admin-popup-preview-overlay');
+const btnTestPopup = document.getElementById('btn-test-popup');
+const closeAdminPreview = document.getElementById('close-admin-preview');
+const btnCloseAdminPreview = document.getElementById('btn-close-admin-preview');
+
+if (btnTestPopup) {
+    btnTestPopup.addEventListener('click', () => {
+        if (adminPopupPreviewOverlay) adminPopupPreviewOverlay.classList.remove('hidden');
+    });
+}
+if (closeAdminPreview) {
+    closeAdminPreview.addEventListener('click', () => {
+        if (adminPopupPreviewOverlay) adminPopupPreviewOverlay.classList.add('hidden');
+    });
+}
+if (btnCloseAdminPreview) {
+    btnCloseAdminPreview.addEventListener('click', () => {
+        if (adminPopupPreviewOverlay) adminPopupPreviewOverlay.classList.add('hidden');
+    });
+}
+if (adminPopupPreviewOverlay) {
+    adminPopupPreviewOverlay.addEventListener('click', (e) => {
+        if (e.target === adminPopupPreviewOverlay) adminPopupPreviewOverlay.classList.add('hidden');
+    });
 }
 
 // ── Init Icons ────────────────────────────────────────────────────────────────
