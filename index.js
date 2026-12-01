@@ -591,7 +591,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
     };
 
-    adminLoginForm.addEventListener('submit', async (e) => {
+    if (adminLoginForm && adminLoggedIn && sbLoginError) adminLoginForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         const username = (document.getElementById('sb-username').value || 'admin').trim();
         const password = document.getElementById('sb-password').value.trim();
@@ -610,9 +610,12 @@ document.addEventListener('DOMContentLoaded', async () => {
                 adminLoggedIn.classList.remove('hidden');
                 if (window.lucide) window.lucide.createIcons();
             } else {
+                const data = await res.json().catch(() => ({}));
+                sbLoginError.textContent = data.error || 'Invalid credentials. Try again.';
                 sbLoginError.classList.remove('hidden');
             }
         } catch {
+            sbLoginError.textContent = 'Could not reach the server. Please try again.';
             sbLoginError.classList.remove('hidden');
         } finally {
             if (loginBtn) loginBtn.disabled = false;

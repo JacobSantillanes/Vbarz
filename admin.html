@@ -1855,12 +1855,31 @@
                 opts.headers = { 'Content-Type': 'application/json' };
                 opts.body = JSON.stringify(body);
             }
-            const r = await fetch(path, opts);
-            if (!r.ok) { const e = await r.json().catch(() => ({})); throw new Error(e.error || r.statusText); }
-            return r.json();
+            let r;
+            try {
+                r = await fetch(path, opts);
+            } catch (e) {
+                throw new Error('Could not reach the server. Please try again.');
+            }
+            const contentType = r.headers.get('content-type') || '';
+            const payload = contentType.includes('application/json')
+                ? await r.json().catch(() => ({}))
+                : {};
+            if (!r.ok) throw new Error(payload.error || `Request failed (${r.status})`);
+            return payload;
         }
 
         // ── Auth ──────────────────────────────────────────────────────────────────────
+        async function showAdminApp() {
+            const session = await api('GET', '/api/auth-status');
+            if (!session.authenticated) throw new Error('The login session could not be created. Please try again.');
+            document.getElementById('login-screen').style.display = 'none';
+            document.getElementById('app').style.display = 'block';
+            checkQuotaStatus(session);
+            checkCloudStatus();
+            loadProducts();
+        }
+
         document.getElementById('login-form').addEventListener('submit', async (e) => {
             e.preventDefault();
             const btn = document.getElementById('login-btn');
@@ -1869,19 +1888,16 @@
             const err = document.getElementById('login-error');
             err.style.display = 'none';
             btn.disabled = true;
+            btn.setAttribute('aria-busy', 'true');
             try {
                 await api('POST', '/api/login', { username: u, password: p });
-                document.getElementById('login-screen').style.display = 'none';
-                document.getElementById('app').style.display = 'block';
-                const s = await api('GET', '/api/auth-status').catch(() => ({}));
-                checkQuotaStatus(s);
-                checkCloudStatus();
-                loadProducts();
+                await showAdminApp();
             } catch (ex) {
                 err.style.display = 'block';
                 err.textContent = ex.message || 'Invalid username or password.';
             } finally {
                 btn.disabled = false;
+                btn.removeAttribute('aria-busy');
             }
         });
 
@@ -1960,11 +1976,11 @@
         (async () => {
             const s = await api('GET', '/api/auth-status').catch(() => ({ authenticated: false }));
             if (s.authenticated) {
-                document.getElementById('login-screen').style.display = 'none';
-                document.getElementById('app').style.display = 'block';
-                checkQuotaStatus(s);
-                checkCloudStatus();
-                loadProducts();
+                try {
+                    await showAdminApp();
+                } catch (e) {
+                    console.warn('Existing admin session could not be restored:', e.message);
+                }
             }
         })();
 
