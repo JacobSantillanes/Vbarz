@@ -254,7 +254,7 @@
                     <span class="pay-tag cash"><i data-lucide="banknote" class="icon-tiny"></i> Cash Preferred</span>
                 </div>
                 <p class="checkout-popup-message" id="checkout-popup-message">
-                    Take a screenshot of your bag order summary and message <strong>@Vbarzzz</strong> on Instagram to complete your purchase. We accept Apple Pay, Zelle, and Cash!
+                    Take a screenshot of your bag order summary and message <strong>@Vbarzzz</strong> on Instagram to complete your purchase. We accept Apple Pay, Zelle, and Cash. A $5 extra fee applies to Apple Pay and Zelle orders.
                 </p>
                 <div class="checkout-popup-btns">
                     <button class="btn-popup-proceed" id="btn-popup-proceed">
@@ -262,6 +262,30 @@
                         <i data-lucide="arrow-right" class="icon-tiny"></i>
                     </button>
                     <button type="button" class="btn-popup-dismiss" id="btn-popup-dismiss">Back to Bag</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- GIVEAWAY ENTRY POPUP -->
+        <div id="giveaway-popup-overlay" class="checkout-popup-overlay giveaway-popup-overlay hidden" style="display:none">
+            <div class="checkout-popup-card giveaway-popup-card" role="dialog" aria-modal="true" aria-labelledby="giveaway-popup-title">
+                <button type="button" class="checkout-popup-close" id="close-giveaway-popup" aria-label="Close giveaway popup">✕</button>
+                <div class="checkout-popup-badge giveaway-badge">
+                    <i data-lucide="gift" class="icon-tiny"></i>
+                    <span>GIVEAWAY ENTRY</span>
+                </div>
+                <h3 class="checkout-popup-title" id="giveaway-popup-title">WIN WITH <span class="text-yellow">VBARZ</span>!</h3>
+                <p class="giveaway-popup-intro">Want in? Follow these two steps to enter the giveaway:</p>
+                <ol class="giveaway-steps">
+                    <li><span class="giveaway-step-number">01</span><span>Follow <strong>@vbarzzz</strong> on Instagram.</span></li>
+                    <li><span class="giveaway-step-number">02</span><span>Repost this account on your story and tag <strong>@vbarzzz</strong>.</span></li>
+                </ol>
+                <div class="checkout-popup-btns">
+                    <button type="button" class="btn-popup-proceed" id="btn-giveaway-enter">
+                        <span>Enter on Instagram</span>
+                        <i data-lucide="instagram" class="icon-tiny"></i>
+                    </button>
+                    <button type="button" class="btn-popup-dismiss" id="btn-giveaway-dismiss">Maybe Later</button>
                 </div>
             </div>
         </div>

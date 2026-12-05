@@ -434,6 +434,36 @@ document.addEventListener('DOMContentLoaded', async () => {
     const checkoutPopupTitle = document.getElementById('checkout-popup-title');
     const checkoutPopupMessage = document.getElementById('checkout-popup-message');
 
+    // ── Giveaway Entry Popup ────────────────────────────────────────────────
+    const giveawayPopupOverlay = document.getElementById('giveaway-popup-overlay');
+    const closeGiveawayPopup = document.getElementById('close-giveaway-popup');
+    const btnGiveawayEnter = document.getElementById('btn-giveaway-enter');
+    const btnGiveawayDismiss = document.getElementById('btn-giveaway-dismiss');
+
+    const closeGiveawayPopupModal = () => {
+        if (!giveawayPopupOverlay) return;
+        giveawayPopupOverlay.classList.add('hidden');
+        giveawayPopupOverlay.style.display = 'none';
+        sessionStorage.setItem('vbarz-giveaway-seen', '1');
+    };
+
+    const openGiveawayPopup = () => {
+        if (!giveawayPopupOverlay || sessionStorage.getItem('vbarz-giveaway-seen')) return;
+        giveawayPopupOverlay.classList.remove('hidden');
+        giveawayPopupOverlay.style.display = 'flex';
+        if (window.lucide) window.lucide.createIcons();
+    };
+
+    if (closeGiveawayPopup) closeGiveawayPopup.addEventListener('click', closeGiveawayPopupModal);
+    if (btnGiveawayDismiss) btnGiveawayDismiss.addEventListener('click', closeGiveawayPopupModal);
+    if (btnGiveawayEnter) btnGiveawayEnter.addEventListener('click', () => {
+        closeGiveawayPopupModal();
+        window.location.href = 'https://instagram.com/Vbarzzz';
+    });
+    if (giveawayPopupOverlay) giveawayPopupOverlay.addEventListener('click', (e) => {
+        if (e.target === giveawayPopupOverlay) closeGiveawayPopupModal();
+    });
+
     const openCheckoutPopup = () => {
         if (!checkoutPopupOverlay) return;
         checkoutPopupOverlay.classList.remove('hidden');
@@ -534,6 +564,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         mainContent.classList.remove('hidden');
         if (window.lucide) window.lucide.createIcons();
         updateBannerHeight();
+        window.setTimeout(openGiveawayPopup, 450);
     });
 
     btnNo.addEventListener('click', () => {
@@ -939,7 +970,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         showPaymentPopup: true,
         paymentMode: 'Cash Preferred / Apple Pay / Zelle Accepted',
         popupTitle: 'WE ACCEPT APPLE PAY & ZELLE!',
-        popupMessage: 'Take a screenshot of your bag order summary and message @Vbarzzz on Instagram to complete your purchase. We accept Apple Pay, Zelle, and Cash!'
+        popupMessage: 'Take a screenshot of your bag order summary and message @Vbarzzz on Instagram to complete your purchase. We accept Apple Pay, Zelle, and Cash. A $5 extra fee applies to Apple Pay and Zelle orders.'
     };
 
     const applyPaymentSettings = (settings) => {
