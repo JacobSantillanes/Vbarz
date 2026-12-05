@@ -2519,7 +2519,7 @@
         let currentPaymentSettings = {
             onlinePayments: true,
             showPaymentPopup: true,
-            paymentMode: 'Cash Preferred / Apple Pay / Zelle Accepted',
+            paymentMode: 'Cash Preferred / Apple Pay / Zelle Accepted + $5 extra fee for Apple Pay/Zelle',
             popupTitle: 'WE ACCEPT APPLE PAY & ZELLE!',
             popupMessage: 'Take a screenshot of your bag order summary and message @Vbarzzz on Instagram to complete your purchase. We accept Apple Pay, Zelle, and Cash. A $5 extra fee applies to Apple Pay and Zelle orders.'
         };
@@ -2538,7 +2538,7 @@ if (!settings) return;
 currentPaymentSettings = settings;
 const isOnline = settings.onlinePayments !== false;
 const isPopup = settings.showPaymentPopup !== false && isOnline;
-const modeText = settings.paymentMode || (isOnline ? 'Cash Preferred / Apple Pay / Zelle Accepted' : 'Cash Only');
+const modeText = settings.paymentMode || (isOnline ? 'Cash Preferred / Apple Pay / Zelle Accepted + $5 extra fee for Apple Pay/Zelle' : 'Cash Only');
 
 const toggleInput = document.getElementById('payment-toggle-input');
 const badge = document.getElementById('payment-status-badge');
@@ -2584,7 +2584,7 @@ if (window.lucide) lucide.createIcons();
 async function updatePaymentPopupMode(enablePopup) {
 const isOnline = Boolean(enablePopup);
 const defaultModeText = isOnline
-? 'Cash Preferred / Apple Pay / Zelle Accepted'
+? 'Cash Preferred / Apple Pay / Zelle Accepted + $5 extra fee for Apple Pay/Zelle'
 : 'Cash Only';
 
 try {

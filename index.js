@@ -968,7 +968,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     let currentSettings = {
         onlinePayments: true,
         showPaymentPopup: true,
-        paymentMode: 'Cash Preferred / Apple Pay / Zelle Accepted',
+        paymentMode: 'Cash Preferred / Apple Pay / Zelle Accepted + $5 extra fee for Apple Pay/Zelle',
         popupTitle: 'WE ACCEPT APPLE PAY & ZELLE!',
         popupMessage: 'Take a screenshot of your bag order summary and message @Vbarzzz on Instagram to complete your purchase. We accept Apple Pay, Zelle, and Cash. A $5 extra fee applies to Apple Pay and Zelle orders.'
     };
@@ -977,7 +977,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (!settings) return;
         currentSettings = settings;
         const isOnline = settings.onlinePayments !== false;
-        const modeText = settings.paymentMode || (isOnline ? 'Cash Preferred / Apple Pay / Zelle Accepted' : 'Cash Only');
+        const modeText = settings.paymentMode || (isOnline ? 'Cash Preferred / Apple Pay / Zelle Accepted + $5 extra fee for Apple Pay/Zelle' : 'Cash Only');
 
         // Cart notice in bag drawer
         const cartPaymentNotice = document.getElementById('cart-payment-notice');

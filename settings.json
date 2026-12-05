@@ -1,9 +1,8 @@
 {
   "onlinePayments": true,
   "showPaymentPopup": true,
-  "paymentMode": "Cash Preferred / Apple Pay / Zelle Accepted",
+  "paymentMode": "Cash Preferred / Apple Pay / Zelle Accepted + $5 extra fee for Apple Pay/Zelle",
   "popupTitle": "WE ACCEPT APPLE PAY & ZELLE!",
   "popupMessage": "Take a screenshot of your bag order summary and message @Vbarzzz on Instagram to complete your purchase. We accept Apple Pay, Zelle, and Cash. A $5 extra fee applies to Apple Pay and Zelle orders.",
-  "updatedAt": "2026-11-29T14:40:00.000Z"
+  "updatedAt": "2026-12-05T03:34:30.873Z"
 }
-

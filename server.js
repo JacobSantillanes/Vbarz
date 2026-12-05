@@ -241,10 +241,11 @@ async function dbSaveSale(sale) {
 // ── Store Settings (Payment Mode & Checkout Popup) ───────────────────────────
 const SETTINGS_FILE = path.join(__dirname, 'settings.json');
 const PAYMENT_FEE_NOTICE = ' A $5 extra fee applies to Apple Pay and Zelle orders.';
+const PAYMENT_MODE_FEE_NOTICE = ' + $5 extra fee for Apple Pay/Zelle';
 const DEFAULT_SETTINGS = {
     onlinePayments: true,
     showPaymentPopup: true,
-    paymentMode: 'Cash Preferred / Apple Pay / Zelle Accepted',
+    paymentMode: 'Cash Preferred / Apple Pay / Zelle Accepted + $5 extra fee for Apple Pay/Zelle',
     popupTitle: 'WE ACCEPT APPLE PAY & ZELLE!',
     popupMessage: 'Take a screenshot of your bag order summary and message @Vbarzzz on Instagram to complete your purchase. We accept Apple Pay, Zelle, and Cash. A $5 extra fee applies to Apple Pay and Zelle orders.',
     updatedAt: new Date().toISOString()
@@ -259,13 +260,24 @@ const ensurePaymentFeeNotice = (settings) => {
     return { ...settings, popupMessage: `${popupMessage}${PAYMENT_FEE_NOTICE}` };
 };
 
+const ensurePaymentModeFeeNotice = (settings) => {
+    if (!settings || settings.onlinePayments === false) return settings;
+    const paymentMode = typeof settings.paymentMode === 'string' && settings.paymentMode.trim()
+        ? settings.paymentMode.trim()
+        : DEFAULT_SETTINGS.paymentMode;
+    if (/\$5\b/.test(paymentMode)) return settings;
+    return { ...settings, paymentMode: `${paymentMode}${PAYMENT_MODE_FEE_NOTICE}` };
+};
+
+const normalizePaymentSettings = (settings) => ensurePaymentModeFeeNotice(ensurePaymentFeeNotice(settings));
+
 const readSettingsLocal = () => {
     try {
         if (!fs.existsSync(SETTINGS_FILE)) {
             fs.writeFileSync(SETTINGS_FILE, JSON.stringify(DEFAULT_SETTINGS, null, 2));
             return DEFAULT_SETTINGS;
         }
-        return ensurePaymentFeeNotice(JSON.parse(fs.readFileSync(SETTINGS_FILE, 'utf8')));
+        return normalizePaymentSettings(JSON.parse(fs.readFileSync(SETTINGS_FILE, 'utf8')));
     } catch {
         return DEFAULT_SETTINGS;
     }
@@ -280,7 +292,7 @@ const writeSettingsLocal = (settings) => {
 };
 
 async function dbGetSettings() {
-    if (!isSupabaseAvailable()) return ensurePaymentFeeNotice(readSettingsLocal());
+    if (!isSupabaseAvailable()) return normalizePaymentSettings(readSettingsLocal());
     try {
         const { data, error } = await supabase
             .from('settings')
@@ -291,15 +303,15 @@ async function dbGetSettings() {
             handleSupabaseError(error, 'dbGetSettings');
             return readSettingsLocal();
         }
-        if (data && data.data) return ensurePaymentFeeNotice(data.data);
+        if (data && data.data) return normalizePaymentSettings(data.data);
     } catch (e) {
         handleSupabaseError(e, 'dbGetSettings exception');
     }
-    return ensurePaymentFeeNotice(readSettingsLocal());
+    return normalizePaymentSettings(readSettingsLocal());
 }
 
 async function dbSaveSettings(settings) {
-    settings = ensurePaymentFeeNotice(settings);
+    settings = normalizePaymentSettings(settings);
     writeSettingsLocal(settings);
     if (isSupabaseAvailable()) {
         try {
@@ -743,7 +755,7 @@ app.post('/api/settings', requireAuth, async (req, res) => {
             ...current,
             onlinePayments: isOnline,
             showPaymentPopup: isPopup,
-            paymentMode: modeText,
+            paymentMode: isOnline ? `${modeText.replace(/\s*\+\s*\$5.*$/i, '')}${PAYMENT_MODE_FEE_NOTICE}` : modeText,
             popupTitle: (popupTitle && typeof popupTitle === 'string' && popupTitle.trim())
                 ? popupTitle.trim()
                 : (current.popupTitle || 'WE ACCEPT APPLE PAY & ZELLE!'),
@@ -753,7 +765,7 @@ app.post('/api/settings', requireAuth, async (req, res) => {
             updatedAt: new Date().toISOString()
         };
 
-        const saved = ensurePaymentFeeNotice(updated);
+        const saved = normalizePaymentSettings(updated);
         await dbSaveSettings(saved);
         res.json({ success: true, settings: saved });
     } catch (err) {
